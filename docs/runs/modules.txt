@@ -1,0 +1,14 @@
+number of parameters: 4.90M
+第一层 K 形状 (1, 3, 3, 16) → (1, 3, 10, 16)
+分段 logits 最大误差 1.1444091796875e-05
+两条路径的贪心 token 一致。续写 'Hello, world. I am learning KV cache. But, I\nTo make a man'
+number of parameters: 4.90M
+online 与原 Attention 的 logits 最大误差 1.430511474609375e-05
+sdpa 与原 Attention 的 logits 最大误差 1.430511474609375e-05
+当前 SDPA 对照运行在 CPU。
+number of parameters: 4.90M
+初始 logits 逐元素一致。LoRA 可训练参数 2,304 / 9,719,952 (0.0237%)
+Epoch 1/1 | train_loss=14.9520 | val_loss=15.2037
+首步梯度范数 A=0.000000, B=0.745598
+基座投影梯度 None
+已验证首层 LoRA 分支和合并权重的输出一致。

@@ -1,0 +1,35 @@
+number of parameters: 4.90M
+number of parameters: 4.90M
+GRPO | SFT 起点：3_SFT/checkpoint/sft-best.pt（第 197 轮）
+步  1 | 输入='Cloud' | 采样均奖=0.167 | loss=-0.0718 | 回答示例=['Rain', 'Wind', 'Wind']
+步  2 | 输入='Rain' | 采样均奖=0.167 | loss=-0.0764 | 回答示例=['Cloud', 'Cloud', 'Cloud']
+步  3 | 输入='Snow' | 采样均奖=0.333 | loss=0.0328 | 回答示例=['Snow', 'Snow', 'Rain']
+步  4 | 输入='Cloud' | 采样均奖=0.333 | loss=-0.0247 | 回答示例=['Snow', 'Snow', 'Cloud']
+步  5 | 输入='Rain' | 采样均奖=0.167 | loss=0.0076 | 回答示例=['Cloud', 'Snow', 'Rain']
+步  6 | 输入='Snow' | 采样均奖=0.250 | loss=-0.0128 | 回答示例=['Cloud', 'Cloud', 'Snow']
+步  7 | 输入='Cloud' | 采样均奖=0.417 | loss=-0.0613 | 回答示例=['Snow', 'Cloud', 'Cloud']
+步  8 | 输入='Rain' | 采样均奖=0.250 | loss=0.0297 | 回答示例=['Snow', 'Cloud', 'Cloud']
+步  9 | 输入='Snow' | 采样均奖=0.167 | loss=0.0048 | 回答示例=['Rain', 'Cloud', 'Cloud']
+步 10 | 输入='Cloud' | 采样均奖=0.500 | loss=-0.0304 | 回答示例=['Rain', 'Snow', 'Wind']
+步 11 | 输入='Rain' | 采样均奖=0.167 | loss=0.0112 | 回答示例=['Snow', 'Snow', 'Cloud']
+步 12 | 输入='Snow' | 采样均奖=0.333 | loss=0.0024 | 回答示例=['Cloud', 'Cloud', 'Cloud']
+步 13 | 输入='Cloud' | 采样均奖=0.333 | loss=0.0000 | 回答示例=['Snow', 'Snow', 'Snow']
+步 14 | 输入='Rain' | 采样均奖=0.083 | loss=-0.0429 | 回答示例=['Cloud', 'Cloud', 'Snow']
+步 15 | 输入='Snow' | 采样均奖=0.250 | loss=0.0172 | 回答示例=['Snow', 'Cloud', 'Cloud']
+步 16 | 输入='Cloud' | 采样均奖=0.500 | loss=-0.0121 | 回答示例=['Snow', 'Snow', 'Snow']
+步 17 | 输入='Rain' | 采样均奖=0.167 | loss=-0.0505 | 回答示例=['Rain', 'Wind', 'Cloud']
+步 18 | 输入='Snow' | 采样均奖=0.500 | loss=-0.0138 | 回答示例=['Cloud', 'Snow', 'Snow']
+步 19 | 输入='Cloud' | 采样均奖=0.500 | loss=0.0056 | 回答示例=['Snow', 'Snow', 'Cloud']
+步 20 | 输入='Rain' | 采样均奖=0.417 | loss=-0.0059 | 回答示例=['Rain', 'Wind', 'Rain']
+步 21 | 输入='Snow' | 采样均奖=0.333 | loss=-0.0288 | 回答示例=['Wind', 'Snow', 'Cloud']
+步 22 | 输入='Cloud' | 采样均奖=0.750 | loss=-0.0221 | 回答示例=['Cloud', 'Cloud', 'Cloud']
+步 23 | 输入='Rain' | 采样均奖=0.250 | loss=-0.0287 | 回答示例=['Rain', 'Wind', 'Cloud']
+步 24 | 输入='Snow' | 采样均奖=0.500 | loss=0.0080 | 回答示例=['Snow', 'Snow', 'Cloud']
+
+SFT
+留出 'Wind' | 目标='Wind' | 回答='Cloud' | reward=0.000 | P(正确候选)=0.220
+留出平均奖励：0.000
+
+grpo-candidates
+留出 'Wind' | 目标='Wind' | 回答='Cloud' | reward=0.000 | P(正确候选)=0.008
+留出平均奖励：0.000

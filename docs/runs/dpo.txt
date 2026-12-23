@@ -1,0 +1,37 @@
+number of parameters: 4.90M
+number of parameters: 4.90M
+DPO | SFT 起点：3_SFT/checkpoint/sft-best.pt（第 197 轮）
+number of parameters: 4.90M
+
+dpo-baseline
+步  1 | King  | loss=0.6931
+
+dpo-with-eos
+步  1 | King  | loss=0.6931
+
+SFT
+训练样本 'King'：logP(正)=-12.99 logP(负)=-5.70 logP(空)=-6.69 | 首 token='C' | 生成='Crown'
+  正−负=-7.30 | 正−空=-6.30 | 首步 P(EOS)=0.00124
+留出 'Book' | 目标='Book' | 回答='Crown' | reward=0.000
+留出 'Moon' | 目标='Moon' | 回答='Crown' | reward=0.000
+留出 'River' | 目标='River' | 回答='Crown' | reward=0.000
+留出 'Light' | 目标='Light' | 回答='Crown' | reward=0.000
+留出平均奖励：0.000
+
+dpo-baseline
+训练样本 'King'：logP(正)=-13.52 logP(负)=-7.80 logP(空)=-5.81 | 首 token='Down' | 生成='Down'
+  正−负=-5.71 | 正−空=-7.70 | 首步 P(EOS)=0.00298
+留出 'Book' | 目标='Book' | 回答='Down' | reward=0.000
+留出 'Moon' | 目标='Moon' | 回答='Down' | reward=0.000
+留出 'River' | 目标='River' | 回答='Down' | reward=0.000
+留出 'Light' | 目标='Light' | 回答='Down' | reward=0.000
+留出平均奖励：0.000
+
+dpo-with-eos
+训练样本 'King'：logP(正)=-12.39 logP(负)=-5.31 logP(空)=-8.20 | 首 token='C' | 生成='Crown'
+  正−负=-7.07 | 正−空=-4.19 | 首步 P(EOS)=0.000276
+留出 'Book' | 目标='Book' | 回答='Down' | reward=0.000
+留出 'Moon' | 目标='Moon' | 回答='Crown' | reward=0.000
+留出 'River' | 目标='River' | 回答='Crown' | reward=0.000
+留出 'Light' | 目标='Light' | 回答='Crown' | reward=0.000
+留出平均奖励：0.000

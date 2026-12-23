@@ -1,0 +1,12 @@
+number of parameters: 4.90M
+REINFORCE | SFT 起点：3_SFT/checkpoint/sft-best.pt（第 197 轮）
+步  1 | 输入='Apple' | 采样均奖=0.333 | loss=0.4622 | 回答示例=['Seed', 'Leaf', 'Root']
+number of parameters: 4.90M
+
+SFT
+留出 'Root' | 目标='Root' | 回答='Seed' | reward=0.000 | P(正确候选)=0.248
+留出平均奖励：0.000
+
+reinforce-candidates
+留出 'Root' | 目标='Root' | 回答='Apple' | reward=0.000 | P(正确候选)=0.248
+留出平均奖励：0.000

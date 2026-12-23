@@ -1,0 +1,12 @@
+number of parameters: 4.90M
+number of parameters: 4.90M
+PPO | SFT 起点：3_SFT/checkpoint/sft-best.pt（第 197 轮）
+步  1 | 输入='Stone' | 采样均奖=0.167 | loss=-0.1273 | 回答示例=['Sand', 'Coal', 'Coal']
+
+SFT
+留出 'Coal' | 目标='Coal' | 回答='Iron' | reward=0.000 | P(正确候选)=0.192
+留出平均奖励：0.000
+
+ppo-candidates
+留出 'Coal' | 目标='Coal' | 回答='Stone' | reward=0.000 | P(正确候选)=0.259
+留出平均奖励：0.000
