@@ -4,15 +4,6 @@
 
 [实验复盘](docs/experiments.md) · [复现指南](docs/reproduce.md) · [主 Notebook](LLM_test.ipynb) · [早期推导](LLM_test-v1.ipynb) · [数据和代码来源](docs/sources.md)
 
-## 三个值得先看的结果
-
-- **训练 500 轮，为什么加载第 24 轮？** 在 Tiny Shakespeare 上，第 24 轮的验证损失最低，为 5.7095。之后训练损失从 4.5493 降至 3.9892，验证损失却升至 6.2378。这个分岔解释了 [保存最佳权重的条件](trainer.py)。
-- **检索命中 12 题，为什么只有 8 题通过关键词检查？** 在 [8B 语义检索报告](5_RAG/data/python312/reports/qwen-8B-mlx-int8-instruct.json) 中，`Path.mkdir` 的首个片段就包含关键参数，生成模型却提出了 `mkpath`。这促使我分开检查文档、片段、回答和引用。
-- **算出 444，为什么测试失败？** 任务要求先计算 `37 × 12`，再把结果乘 2。[一次原生工具调用](6_Agent/Agent_LangChain/run_native_limit.log) 在 444 就结束了。[显式图的执行记录](6_Agent/Agent_LangChain/run_langgraph.log) 则能追踪到第二次调用的参数 `444, 2` 和结果 888。
-
-![预训练和 SFT 的逐轮训练与验证损失，圆点标记最低验证损失](docs/loss.svg)
-
-曲线来自 [Notebook](LLM_test.ipynb) 保留的 500 轮预训练和 200 轮 SFT 输出。两图纵轴范围不同，SFT 只对回答和结束符计分，两阶段的损失绝对值不宜直接比较。
 
 ## 六个阶段的学习路线
 
@@ -27,28 +18,6 @@
 
 前四阶段围绕本地 GPT 展开。RAG 和 Agent 实验另用 Qwen 系列模型，方便单独观察检索和工具执行。早期 Notebook 保留 Bigram、矩阵加权和自注意力的课堂推导。主 Notebook 串起训练与检索，Agent 放在独立子项目中。
 
-## 快速核对结果
-
-只要有 Python 3.10+，就能从已保存的逐轮输出和六份 JSON 明细重新计算表中指标，无需模型权重。
-
-```bash
-git clone https://github.com/EayonYang/LLM.git
-cd LLM
-python3 scripts/review_results.py
-```
-
-要动手做一个实验，可以先用 CPU 对随机构造的小模型做一致性测试，再从仓库内的 Python 3.12 文档重建索引。
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python -m 5_RAG.run build --index /tmp/llm-tfidf.npz
-python -m 5_RAG.run eval --index /tmp/llm-tfidf.npz --top-k 3
-```
-
-基线包含 683 个片段。预期结果为 `Hit@3=0.833`、`MRR@3=0.750`。完整训练、离线 Agent 测试、可选模型和环境说明见[复现指南](docs/reproduce.md)。
 
 ## 下一步
 
