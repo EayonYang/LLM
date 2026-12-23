@@ -1,0 +1,5 @@
+{
+  "instruction": "Repeat the word.",
+  "train_words": ["Cloud", "Rain", "Snow"],
+  "held_out_word": "Wind"
+}

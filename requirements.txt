@@ -1,0 +1,7 @@
+# Core training, TF-IDF retrieval and offline Agent tests
+torch>=2.6,<3
+numpy>=1.26,<3
+tiktoken>=0.8,<1
+regex>=2024.5.15
+requests>=2.32,<3
+pydantic>=2.7,<3

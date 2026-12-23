@@ -1,0 +1,6 @@
+# 原本地模型与参数校验依赖。
+-r ../ToolAgent/requirements.txt
+# 本示例实际验证的版本，使用官方 MCP Python SDK v2 接口。
+mcp==2.3.0
+anyio==4.16.0
+PyYAML==6.0.3

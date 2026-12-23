@@ -1,0 +1,12 @@
+{"question": "How do I create missing parent directories with Path.mkdir?", "sources": ["pathlib.txt"], "answer_terms": [["parents=True", "parents = True"]]}
+{"question": "What do json.loads and json.dumps do?", "sources": ["json.txt"], "answer_terms": [["loads"], ["dumps"], ["deserial", "decod", "parse", "converts a json"], ["serial", "encod", "converts a python"]]}
+{"question": "How does the csv.DictReader class map columns by fieldname?", "sources": ["csv.txt"], "answer_terms": [["dictionary", "dict"], ["fieldname", "column name", "header"]]}
+{"question": "How do sqlite3 placeholders bind values in SQL queries?", "sources": ["sqlite3.txt"], "answer_terms": [["placeholder", "?"], ["parameter", "tuple", "sequence", "dictionary", "mapping"]]}
+{"question": "How does argparse.ArgumentParser parse command-line arguments?", "sources": ["argparse.txt"], "answer_terms": [["parse_args"], ["ArgumentParser"]]}
+{"question": "What is the difference between re.fullmatch and re.search?", "sources": ["re.txt"], "answer_terms": [["fullmatch"], ["search"], ["entire", "whole", "full string"], ["anywhere", "through", "any location", "substring"]]}
+{"question": "How can a function remember earlier results so repeated calls avoid recomputation?", "sources": ["functools.txt"], "answer_terms": [["cache", "memoiz"], ["lru_cache", "@cache", "functools.cache"]]}
+{"question": "Which tool can lazily flatten a list of iterables into a single stream without allocating an intermediate list?", "sources": ["itertools.txt"], "answer_terms": [["chain"], ["from_iterable", "itertools.chain"]]}
+{"question": "I need a short fingerprint for a binary file so I can compare whether its contents changed. Which standard-library facility should I use?", "sources": ["hashlib.txt"], "answer_terms": [["hashlib"], ["digest", "sha256", "sha-256"]]}
+{"question": "My application only needs the three largest observations from a long stream. Which standard-library helper can do this?", "sources": ["heapq.txt"], "answer_terms": [["nlargest"]]}
+{"question": "How can a timestamp carry enough information to distinguish UTC from local time?", "sources": ["datetime.txt"], "answer_terms": [["aware", "tzinfo", "timezone"]]}
+{"question": "Which standard-library type counts how often each distinct item appears in an iterable?", "sources": ["collections.txt"], "answer_terms": [["Counter"]]}

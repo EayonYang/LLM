@@ -1,0 +1,3 @@
+{"instruction": "Repeat the word.", "input": "Stone", "expected": "Stone"}
+{"instruction": "Repeat the word.", "input": "Iron", "expected": "Iron"}
+{"instruction": "Repeat the word.", "input": "silver sand", "expected": "silver sand"}

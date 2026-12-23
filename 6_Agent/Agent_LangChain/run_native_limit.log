@@ -1,0 +1,52 @@
+
+===== LangChain： 基础乘法 =====
+用户： 请用工具计算 37×12。
+W1129 14:03:35.174000 79920 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:03<16:08,  3.35s/it]
+Loading weights: 100%|██████████| 290/290 [00:03<00:00, 86.38it/s]
+[本地模型] 调用 1 ，输入消息 2 条
+[模型原文]
+<tool_call>
+{"name": "multiply", "arguments": {"a": 37, "b": 12}}
+</tool_call>
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[本地模型] 调用 2 ，输入消息 4 条
+[模型原文]
+计算结果为：444.0
+
+[本次运行结束后的消息]
+1 human : 请用工具计算 37×12。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': '2eb9e8f392094f12987c49d3fd090625', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = 2eb9e8f392094f12987c49d3fd090625 ，status = success
+4 ai : 计算结果为：444.0
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+模型轮数： 2
+真实函数执行次数： 1
+最终回答： 计算结果为：444.0
+
+===== LangChain： 连续两次乘法 =====
+用户： 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+[本地模型] 调用 3 ，输入消息 2 条
+[模型原文]
+<tool_call>
+{"name": "multiply", "arguments": {"a": 37, "b": 12}}
+</tool_call>
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[本地模型] 调用 4 ，输入消息 4 条
+[模型原文]
+计算结果为：444.0。
+
+[本次运行结束后的消息]
+1 human : 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': '814983470405414ca03d6a6b17d67658', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = 814983470405414ca03d6a6b17d67658 ，status = success
+4 ai : 计算结果为：444.0。
+[运行失败] AssertionError : 真实函数执行次数不符

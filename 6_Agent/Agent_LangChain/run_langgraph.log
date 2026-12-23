@@ -1,0 +1,82 @@
+
+===== LangGraph： 基础乘法 =====
+用户： 请用工具计算 37×12。
+[模型节点] 已调用 0 轮；历史 1 条
+W1129 14:10:05.548000 80204 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<04:08,  1.16it/s]
+Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 220.52it/s]
+Loading weights:  82%|████████▏ | 239/290 [00:01<00:00, 258.42it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 210.89it/s]
+[本地模型] 调用 1 ，输入消息 2 条
+[模型输入协议] react ；加入格式示例后 8 条
+[模型原文]
+Action: multiply
+Action Input: {"a":37,"b":12}
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[本地模型] 调用 2 ，输入消息 4 条
+[模型输入协议] react ；加入格式示例后 10 条
+[模型原文]
+Final Answer: 444.0
+
+[本次运行结束后的消息]
+1 human : 请用工具计算 37×12。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': '44a73fbefd364a95ab91936cf96299e0', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = 44a73fbefd364a95ab91936cf96299e0 ，status = success
+4 ai : 444.0
+状态： completed ；错误：
+模型轮数： 2
+工具尝试次数： 1
+节点访问次数： 3
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+最终回答： 444.0
+
+===== LangGraph： 连续两次乘法 =====
+用户： 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+[模型节点] 已调用 0 轮；历史 1 条
+[本地模型] 调用 3 ，输入消息 2 条
+[模型输入协议] react ；加入格式示例后 8 条
+[模型原文]
+Action: multiply
+Action Input: {"a":37,"b":12}
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[本地模型] 调用 4 ，输入消息 4 条
+[模型输入协议] react ；加入格式示例后 10 条
+[模型原文]
+Action: multiply
+Action Input: {"a":444,"b":2}
+[真实工具执行] multiply 输入： {'a': 444.0, 'b': 2.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 888.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 2 次
+[模型节点] 已调用 2 轮；历史 5 条
+[本地模型] 调用 5 ，输入消息 6 条
+[模型输入协议] react ；加入格式示例后 12 条
+[模型原文]
+Final Answer: 888
+
+[本次运行结束后的消息]
+1 human : 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': '2f9f9b6505704860a82f78b93c7a6366', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = 2f9f9b6505704860a82f78b93c7a6366 ，status = success
+4 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 444, 'b': 2}, 'id': 'e1124b1fbacf48ecbc9e6e3e0135fd16', 'type': 'tool_call'}]
+5 tool : {"ok": true, "current_res": {"value": 888.0}}
+   tool_call_id = e1124b1fbacf48ecbc9e6e3e0135fd16 ，status = success
+6 ai : 888
+状态： completed ；错误：
+模型轮数： 3
+工具尝试次数： 2
+节点访问次数： 5
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+最终回答： 888

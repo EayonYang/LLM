@@ -1,0 +1,17 @@
+{
+  "license": "https://docs.python.org/3.12/license.html",
+  "sources": {
+    "pathlib.txt": "https://docs.python.org/3.12/library/pathlib.html",
+    "json.txt": "https://docs.python.org/3.12/library/json.html",
+    "csv.txt": "https://docs.python.org/3.12/library/csv.html",
+    "sqlite3.txt": "https://docs.python.org/3.12/library/sqlite3.html",
+    "argparse.txt": "https://docs.python.org/3.12/library/argparse.html",
+    "re.txt": "https://docs.python.org/3.12/library/re.html",
+    "datetime.txt": "https://docs.python.org/3.12/library/datetime.html",
+    "collections.txt": "https://docs.python.org/3.12/library/collections.html",
+    "itertools.txt": "https://docs.python.org/3.12/library/itertools.html",
+    "heapq.txt": "https://docs.python.org/3.12/library/heapq.html",
+    "functools.txt": "https://docs.python.org/3.12/library/functools.html",
+    "hashlib.txt": "https://docs.python.org/3.12/library/hashlib.html"
+  }
+}

@@ -1,0 +1,8 @@
+# 在已装好 PyTorch 和 Transformers 的项目环境中使用。
+langchain-core==1.8.4
+langchain-community==0.4.2
+langchain-classic==1.0.8
+langchain-text-splitters==1.1.3
+langchain-huggingface==1.2.3
+faiss-cpu==1.16.0
+rank-bm25==0.2.2

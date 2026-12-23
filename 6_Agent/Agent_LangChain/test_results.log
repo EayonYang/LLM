@@ -1,0 +1,77 @@
+test_adapter_preserves_tool_request_and_result (test_learning.LearningTests.test_adapter_preserves_tool_request_and_result) ... ok
+test_bad_arguments_return_error_without_entering_function (test_learning.LearningTests.test_bad_arguments_return_error_without_entering_function) ... ok
+test_both_flows_deliver_real_result_to_next_model (test_learning.LearningTests.test_both_flows_deliver_real_result_to_next_model) ... ok
+test_both_flows_return_execution_failure_to_model (test_learning.LearningTests.test_both_flows_return_execution_failure_to_model) ... ok
+test_both_flows_support_two_dependent_actions (test_learning.LearningTests.test_both_flows_support_two_dependent_actions) ... ok
+test_checkpoint_keeps_thread_history_only_in_this_saver (test_learning.LearningTests.test_checkpoint_keeps_thread_history_only_in_this_saver) ... ok
+test_direct_real_tool (test_learning.LearningTests.test_direct_real_tool) ... ok
+test_entries_import_without_loading_weights (test_learning.LearningTests.test_entries_import_without_loading_weights) ... ok
+test_graph_model_and_tool_budgets (test_learning.LearningTests.test_graph_model_and_tool_budgets) ... ok
+test_graph_model_exception_is_reported (test_learning.LearningTests.test_graph_model_exception_is_reported) ... ok
+test_graph_runtime_limit_is_separate (test_learning.LearningTests.test_graph_runtime_limit_is_separate) ... ok
+test_incomplete_model_output_is_not_an_answer (test_learning.LearningTests.test_incomplete_model_output_is_not_an_answer) ... ok
+test_langchain_model_and_tool_budgets (test_learning.LearningTests.test_langchain_model_and_tool_budgets) ... ok
+test_pause_before_tool_and_resume_without_repeating_model (test_learning.LearningTests.test_pause_before_tool_and_resume_without_repeating_model) ... ok
+test_text_protocol_preserves_framework_call_and_real_observation (test_learning.LearningTests.test_text_protocol_preserves_framework_call_and_real_observation) ... ok
+test_text_protocol_rejects_forged_or_mixed_output (test_learning.LearningTests.test_text_protocol_rejects_forged_or_mixed_output) ... ok
+test_unknown_tool_does_not_execute_multiply (test_learning.LearningTests.test_unknown_tool_does_not_execute_multiply) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.057s
+
+OK
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+[真实工具执行] multiply 输入： {'a': 1e+308, 'b': 2.0}
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 1e+308, 'b': 2.0}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[真实工具执行] multiply 输入： {'a': 444.0, 'b': 2.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 888.0}}
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[真实工具执行] multiply 输入： {'a': 444.0, 'b': 2.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 888.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 2 次
+[模型节点] 已调用 2 轮；历史 5 条
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+[模型节点] 已调用 0 轮；历史 1 条
+[模型节点] 已调用 0 轮；历史 3 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 0 轮；历史 1 条
+[模型节点] 已调用 0 轮；历史 1 条
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[模型节点] 已调用 0 轮；历史 1 条
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[模型节点] 已调用 0 轮；历史 1 条
+[工具节点] 追加 1 条 ToolMessage；累计尝试 1 次
+[模型节点] 已调用 1 轮；历史 3 条

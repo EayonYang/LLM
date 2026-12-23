@@ -1,0 +1,6 @@
+{"instruction":"Repeat the word.","input":"Crown","output":"Crown"}
+{"instruction":"Reply with one word: What is the opposite of night?","output":"Day"}
+{"instruction":"Answer with a number: What is one plus one?","output":"2"}
+{"instruction":"Repeat the word.","input":"Queen","output":"Queen"}
+{"instruction":"Reply with one word: What is the opposite of up?","output":"Down"}
+{"instruction":"Answer with a number: What is three plus three?","output":"6"}

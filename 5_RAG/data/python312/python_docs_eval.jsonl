@@ -1,0 +1,6 @@
+{"question":"How do I create missing parent directories with Path.mkdir?","sources":["pathlib.txt"]}
+{"question":"What do json.loads and json.dumps do?","sources":["json.txt"]}
+{"question":"How does the csv.DictReader class map columns by fieldname?","sources":["csv.txt"]}
+{"question":"How do sqlite3 placeholders bind values in SQL queries?","sources":["sqlite3.txt"]}
+{"question":"How does argparse.ArgumentParser parse command-line arguments?","sources":["argparse.txt"]}
+{"question":"What is the difference between re.fullmatch and re.search?","sources":["re.txt"]}

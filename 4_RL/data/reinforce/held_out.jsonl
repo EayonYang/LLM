@@ -1,0 +1,2 @@
+{"instruction": "Repeat the word.", "input": "Root", "expected": "Root"}
+{"instruction": "Repeat the word.", "input": "red berry", "expected": "red berry"}

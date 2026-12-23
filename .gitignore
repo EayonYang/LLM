@@ -205,3 +205,24 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local training, retrieval and editor artifacts
+.DS_Store
+._*
+.vscode/
+.agent_versions/
+checkpoint/
+*.pt
+*.pth
+*.safetensors
+*.model
+*.npz
+*.faiss
+*.pkl
+5_RAG/data/python312/raw/
+6_Agent/Skill_MCP/downloads/
+!6_Agent/Agent_LangChain/run_langchain.log
+!6_Agent/Agent_LangChain/run_langgraph.log
+!6_Agent/Agent_LangChain/run_native_limit.log
+!6_Agent/Agent_LangChain/run_pause_resume.log
+!6_Agent/Agent_LangChain/test_results.log

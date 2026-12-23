@@ -1,0 +1,531 @@
+<div id="agent-business-map">
+  <style>
+    #agent-business-map {
+      color: var(--foreground);
+      --map-edge: color-mix(in srgb, var(--foreground) 45%, var(--background));
+      --map-rule: color-mix(in srgb, var(--foreground) 18%, var(--background));
+      --map-face: color-mix(in srgb, var(--foreground) 5%, var(--background));
+      --map-active: var(--viz-series-1, var(--blue));
+    }
+    #agent-business-map .heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: calc(var(--font-size-base) * .5);
+      padding-inline-end: 90px;
+    }
+    #agent-business-map .scene { position: relative; width: 100%; }
+    #agent-business-map .scene > svg { display: block; width: 100%; overflow: visible; }
+    #agent-business-map .scene-caption {
+      position: absolute;
+      display: grid;
+      gap: calc(var(--font-size-base) * .25);
+      justify-items: center;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    #agent-business-map .scene-caption .action { font-weight: 500; }
+    #agent-business-map .scene-caption .value { color: var(--muted-foreground); }
+    #agent-business-map .support {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--font-size-base) * .5);
+      margin-block: calc(var(--font-size-base) * .5);
+    }
+    #agent-business-map .support-label { color: var(--muted-foreground); }
+    #agent-business-map .detail {
+      display: grid;
+      gap: calc(var(--font-size-base) * .5);
+      margin-top: calc(var(--font-size-base) * 1);
+      padding-top: calc(var(--font-size-base) * 1);
+      border-top: 1px solid var(--border);
+    }
+    #agent-business-map .detail-heading,
+    #agent-business-map .data-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: calc(var(--font-size-base) * .5);
+    }
+    #agent-business-map .detail-heading strong { font-weight: 500; }
+    #agent-business-map .role { color: var(--muted-foreground); }
+    #agent-business-map .data-flow code { overflow-wrap: anywhere; }
+    #agent-business-map pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    #agent-business-map .source-path {
+      color: var(--muted-foreground);
+      overflow-wrap: anywhere;
+    }
+    #agent-business-map svg text {
+      fill: var(--foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: var(--font-size-base);
+    }
+    #agent-business-map svg .edge {
+      stroke: var(--map-edge);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    #agent-business-map svg .rule {
+      fill: none;
+      stroke: var(--map-rule);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+    }
+    #agent-business-map svg .route {
+      fill: none;
+      stroke: var(--map-edge);
+      stroke-width: 1.2;
+      vector-effect: non-scaling-stroke;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    #agent-business-map svg .route-label {
+      font-family: inherit;
+      fill: var(--muted-foreground);
+    }
+    #agent-business-map svg .active-mark {
+      stroke: var(--map-active);
+      stroke-width: 1.8;
+      fill: none;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #agent-business-map svg .value-mark {
+      fill: color-mix(in srgb, var(--map-active) 14%, var(--background));
+    }
+    #agent-business-map svg .paper { fill: var(--background); }
+    #agent-business-map svg .face { fill: var(--map-face); }
+    #agent-business-map svg .node-active .active-mark { stroke-width: 2.4; }
+    #agent-business-map .mobile-only { display: none; }
+    @media (max-width: 580px) {
+      #agent-business-map .heading { padding-inline-end: 0; }
+      #agent-business-map .scene-caption {
+        justify-items: start;
+        text-align: start;
+      }
+      #agent-business-map .mobile-only { display: inline; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #agent-business-map svg .active-mark { transition: stroke-width 160ms ease; }
+    }
+  </style>
+
+  <div class="heading">
+    <h2>37 × 12，怎样走到 444？</h2>
+    <span class="text-small text-muted">第 1 步：执行工具　↻　第 2 步：回答</span>
+  </div>
+  <div class="scene" aria-label="Agent 业务流程与代码文件对应图">
+    <svg role="img" aria-labelledby="agent-map-title agent-map-desc">
+      <title id="agent-map-title">乘法任务的六个实现环节</title>
+      <desc id="agent-map-desc">主程序发问，Agent 组装输入，Model 提出工具请求，Agent 转交 Environment，Tool 执行乘法，Agent 把结果写入 Memory。下一步读取更新后的上下文，模型给出答案。文件名按钮可查看核心代码。</desc>
+    </svg>
+  </div>
+
+  <div class="support" aria-label="共同参与的辅助文件">
+    <span class="support-label text-small">共同支撑</span>
+    <button class="btn" type="button" data-file="prompt.py" aria-pressed="false">prompt.py · 规则</button>
+    <button class="btn" type="button" data-file="config.py" aria-pressed="false">config.py · 预算</button>
+    <button class="btn" type="button" data-file="schemas.py" aria-pressed="false">schemas.py · 数据格式</button>
+    <button class="btn" type="button" data-file="models/base.py" aria-pressed="false">models/base.py · 接口</button>
+    <button class="btn" type="button" data-file="models/__init__.py" aria-pressed="false">models/__init__.py · 包</button>
+  </div>
+
+  <div class="detail" aria-live="polite" aria-atomic="true">
+    <div class="detail-heading">
+      <strong data-slot="filename">agent.py</strong>
+      <span class="role" data-slot="role"></span>
+      <span class="text-small text-muted">核心摘录</span>
+    </div>
+    <div class="data-flow text-small">
+      <span>输入</span><code data-slot="input"></code>
+      <span>→ 输出</span><code data-slot="output"></code>
+    </div>
+    <pre><code data-slot="code"></code></pre>
+    <div class="source-path text-small" data-slot="path"></div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('agent-business-map');
+      const scene = root.querySelector('.scene');
+      const svg = scene.querySelector('svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const project = 'Agent_from_zero/';
+      const files = {
+        'main.py': {
+          role: '入口：装配对象，把用户问题交给 Agent',
+          input: 'question = "请计算 37×12"',
+          output: 'RunResult(answer="37 × 12 = 444。", steps=2)',
+          code: `model = MockModel([
+    AssistantTurn(tool_calls=[ToolCall(
+        name="multiply", arguments={"a": 37, "b": 12})]),
+    AssistantTurn(content="37 × 12 = 444。")])
+environment = LocalEnvironment(build_tools())
+memory = ConversationMemory(SYSTEM_PROMPT)
+agent = Agent(model, environment, memory, MAX_STEPS)
+
+result = agent.run("请调用 multiply 计算 37 乘以 12。")
+print(result.model_dump_json(indent=2))`
+        },
+        'agent.py': {
+          role: '调度中心：决策 → 执行 → 回填，再次循环',
+          input: 'messages + 工具说明 tools',
+          output: '有 tool_calls 就执行；没有就返回答案',
+          code: `# run(question) 已把用户问题写入 memory
+for step in range(1, self.max_steps + 1):
+    turn = self.model.generate(
+        self.memory.snapshot(), self.environment.schemas())
+    self.memory.append(turn.to_message())
+    if not turn.tool_calls:
+        return RunResult(status="completed", answer=turn.content, steps=step)
+    for call in turn.tool_calls:
+        result = self.environment.step(call)
+        self.memory.append({"role": "tool", "tool_call_id": call.id,
+                            "name": call.name, "content": json.dumps(result)})`
+        },
+        'models/mockmodel.py': {
+          role: '当前是脚本决策器：按顺序返回两条预设响应',
+          input: 'generate(messages, tools)',
+          output: '第1次：multiply 请求；第2次：content="444"',
+          code: `# 当前 MockModel 不根据 messages / tools 进行推理
+def generate(self, messages, tools):
+    return next(self.turns)
+
+# main.py 中预设的两次响应
+AssistantTurn(tool_calls=[
+    ToolCall(name="multiply", arguments={"a": 37, "b": 12})])
+AssistantTurn(content="37 × 12 = 444。")`
+        },
+        'environments.py': {
+          role: '执行环境：提供工具说明，按名字找到已注册工具',
+          input: 'call.name="multiply"，call.arguments={a:37,b:12}',
+          output: '{"ok": True, "data": {"value": 444.0}}',
+          code: `# 注册表在初始化时建立
+self.tools = {tool.name: tool for tool in tools}
+
+def schemas(self):
+    return [tool.schema() for tool in self.tools.values()]
+
+def step(self, call):                 # 成功路径
+    tool = self.tools[call.name]
+    data = tool.invoke(call.arguments)
+    return {"ok": True, "data": data}`
+        },
+        'tools.py': {
+          role: '真正计算的地方：校验参数后执行 Python 函数',
+          input: 'arguments={"a":37,"b":12}',
+          output: '{"value":444.0}',
+          code: `# Tool: args_type=MultiplyArgs，handler=multiply
+def invoke(self, arguments):
+    args = self.args_type.model_validate(arguments)
+    return self.handler(**args.model_dump())
+
+def multiply(a: float, b: float):
+    return {"value": a * b}
+
+# schema() 提供给模型的只有名称、描述与参数格式
+# handler 函数留在程序中，由 Environment 调度执行`
+        },
+        'memory.py': {
+          role: '上下文账本：新增调用和真实结果，供下一步读取',
+          input: 'assistant 请求 + tool 结果（同一个 call.id）',
+          output: '[system, user, assistant请求, tool结果] → Model',
+          code: `# 初始化时写入系统提示
+self.messages = [{"role": "system", "content": system_prompt}]
+
+def append(self, message):
+    self.messages.append(deepcopy(message))
+
+def snapshot(self):
+    return deepcopy(self.messages)
+
+# 下一轮 generate() 会读取含 value=444.0 的工具消息`
+        },
+        'prompt.py': {
+          role: '规则：作为 system 消息进入上下文',
+          input: 'SYSTEM_PROMPT',
+          output: 'Memory 中的第一条 system 消息',
+          code: `SYSTEM_PROMPT = """你是一个使用工具完成任务的助手。
+需要计算时调用 multiply。
+每次最多调用一个工具，收到工具结果后再决定下一步。
+不得编造工具结果。
+完成任务后直接给出答案。
+"""`
+        },
+        'config.py': {
+          role: '运行配置：循环预算与模型路径',
+          input: '配置常量 / 环境变量',
+          output: 'Agent.max_steps 与后续模型加载参数',
+          code: `MAX_STEPS = 6
+DEVICE = os.getenv("AGENT_DEVICE", "cpu")
+CHAT_MODEL_PATH = os.getenv(
+    "CHAT_MODEL_PATH", "Qwen/Qwen2.5-0.5B-Instruct")
+EMBEDDING_MODEL_PATH = "Qwen/Qwen3-Embedding-0.6B"
+
+# 当前乘法 Mock 示例使用 MAX_STEPS；不加载本地权重`
+        },
+        'schemas.py': {
+          role: '数据格式：请求、模型响应和运行结果的共同约定',
+          input: '模型或程序构造的字段',
+          output: '经过 Pydantic 校验的数据对象',
+          code: `class ToolCall(BaseModel):
+    id: str = Field(default_factory=lambda: uuid4().hex)
+    name: str
+    arguments: dict
+
+class AssistantTurn(BaseModel):
+    content: str = ""
+    tool_calls: list[ToolCall] = Field(default_factory=list, max_length=1)
+    # to_message() → 可保存到历史中的 assistant 消息
+
+class RunResult(BaseModel):
+    status: str
+    answer: str
+    steps: int`
+        },
+        'models/base.py': {
+          role: '统一接口：Agent 只依赖 generate() 的输入与输出约定',
+          input: 'messages: list[dict], tools: list[dict]',
+          output: 'AssistantTurn',
+          code: `class ChatModel(Protocol):
+    def generate(self,
+                 messages: list[dict],
+                 tools: list[dict]) -> AssistantTurn:
+        ...
+
+# MockModel 和后续真实模型适配器都实现这个接口`
+        },
+        'models/__init__.py': {
+          role: '包结构：组织 models 模块',
+          input: 'from models.mockmodel import MockModel',
+          output: '可导入的 models 包',
+          code: `# 当前为空文件。
+# 负责包组织，不参与乘法计算和 Agent 决策。`
+        }
+      };
+      const nodes = [
+        {id:'entry', file:'main.py', action:'用户提出任务', value:'问：37 × 12　答：444'},
+        {id:'agent', file:'agent.py', action:'Agent 组织与调度', value:'上下文 + 工具说明 → Model'},
+        {id:'model', file:'models/mockmodel.py', action:'Model 给出下一步', value:'先请求工具，再给出回答'},
+        {id:'environment', file:'environments.py', action:'Environment 找到工具', value:'"multiply" → Tool 对象'},
+        {id:'tool', file:'tools.py', action:'Tool 实际计算', value:'校验 a、b → 37 × 12 = 444'},
+        {id:'memory', file:'memory.py', action:'Memory 记录真实结果', value:'请求 c1 ↔ 结果 c1：444.0'}
+      ];
+      let selected = 'agent.py';
+      const saved = window.openai?.widgetState;
+      if (saved?.privateContent?.file && files[saved.privateContent.file]) {
+        selected = saved.privateContent.file;
+      }
+      let width = 0;
+
+      function element(tag, attrs = {}, text = null) {
+        const el = document.createElementNS(ns, tag);
+        for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+        if (text !== null) el.textContent = text;
+        return el;
+      }
+      function add(parent, tag, attrs, text) {
+        const el = element(tag, attrs, text); parent.appendChild(el); return el;
+      }
+      function line(parent, x1, y1, x2, y2, cls='rule') {
+        return add(parent, 'line', {x1,y1,x2,y2,class:cls});
+      }
+      function rect(parent, x,y,w,h,cls='edge paper',rx=0) {
+        return add(parent, 'rect', {x,y,width:w,height:h,rx,class:cls});
+      }
+      function text(parent,x,y,value,attrs={}) {
+        return add(parent,'text',{x,y,...attrs},value);
+      }
+      function route(d, label, x, y, anchor='middle') {
+        add(svg,'path',{d,class:'route','marker-end':'url(#agent-map-head)'});
+        if (label) text(svg,x,y,label,{'text-anchor':anchor,class:'route-label'});
+      }
+
+      function art(node, x, y, scale) {
+        const g = add(svg,'g',{
+          transform:`translate(${x} ${y}) scale(${scale})`,
+          class:node.file===selected ? 'node-active' : '',
+          'data-art-file':node.file
+        });
+        if (node.id === 'entry') {
+          rect(g,-78,3,156,78,'edge paper',3);
+          rect(g,-78,3,156,14,'edge face',3);
+          line(g,-63,10,-57,10); line(g,-51,10,-45,10);
+          text(g,-65,38,'> 37 × 12');
+          text(g,-65,57,'  agent.run');
+          text(g,-65,74,'< 444');
+          line(g,-65,79,-24,79,'active-mark');
+          line(g,-26,82,-26,89,'edge'); line(g,26,82,26,89,'edge');
+          line(g,-43,90,43,90,'edge');
+        } else if (node.id === 'agent') {
+          rect(g,-68,0,136,23,'edge paper',2);
+          text(g,0,16,'for step',{'text-anchor':'middle'});
+          line(g,0,24,0,35,'edge');
+          rect(g,-68,36,136,23,'edge paper',2);
+          text(g,0,52,'generate',{'text-anchor':'middle'});
+          line(g,0,60,0,70,'edge');
+          rect(g,-68,71,136,23,'edge paper',2);
+          text(g,0,87,'执行·回填',{'text-anchor':'middle'});
+          add(g,'path',{d:'M69 82 H82 V11 H70',class:'active-mark','marker-end':'url(#agent-map-head)'});
+        } else if (node.id === 'model') {
+          rect(g,-65,-2,139,84,'edge face',2);
+          rect(g,-75,8,139,92,'edge paper',2);
+          line(g,-63,32,52,32);
+          text(g,-63,20,'ToolCall');
+          text(g,-63,44,'multiply');
+          text(g,-63,68,'37, 12');
+          line(g,-63,76,52,76);
+          text(g,-63,92,'2  答:444');
+          line(g,55,13,55,28,'active-mark');
+        } else if (node.id === 'environment') {
+          rect(g,-81,1,162,89,'edge paper',2);
+          rect(g,-81,1,162,22,'edge face',2);
+          text(g,0,17,'tools 注册表',{'text-anchor':'middle'});
+          text(g,0,44,'multiply',{'text-anchor':'middle'});
+          line(g,-70,52,70,52);
+          text(g,-69,71,'→ invoke');
+          line(g,-69,81,66,81,'active-mark');
+        } else if (node.id === 'tool') {
+          rect(g,-65,-3,130,108,'edge paper',5);
+          rect(g,-54,7,108,28,'edge face',2);
+          text(g,0,27,'37 × 12',{'text-anchor':'middle'});
+          for (let r=0;r<2;r++) for(let c=0;c<3;c++) {
+            rect(g,-53+c*36,43+r*22,25,14,'edge paper',1);
+          }
+          rect(g,19,65,25,14,'value-mark');
+          text(g,0,95,'444.0',{'text-anchor':'middle'});
+          line(g,-24,99,24,99,'active-mark');
+        } else if (node.id === 'memory') {
+          add(g,'path',{d:'M0 8 Q-38 -3 -82 6 V85 Q-37 75 0 89 Q38 75 82 85 V6 Q38 -3 0 8Z',class:'edge paper'});
+          line(g,0,8,0,89,'edge');
+          text(g,-72,29,'sys'); text(g,-72,49,'user'); text(g,-72,69,'37×12');
+          text(g,10,29,'调用'); text(g,10,49,'c1');
+          rect(g,7,56,67,21,'value-mark');
+          text(g,14,72,'444.0');
+          line(g,9,81,71,81,'active-mark');
+        }
+        g.querySelectorAll('text').forEach(label => {
+          label.style.fontSize = `calc(var(--font-size-base) * ${.875 / scale})`;
+        });
+        return g;
+      }
+
+      function updateDetail() {
+        const item = files[selected];
+        for (const key of ['role','input','output','code']) {
+          root.querySelector(`[data-slot="${key}"]`).textContent = item[key];
+        }
+        root.querySelector('[data-slot="filename"]').textContent = selected;
+        root.querySelector('[data-slot="path"]').textContent = project + selected;
+        root.querySelectorAll('button[data-file]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.file === selected));
+        });
+        svg.querySelectorAll('[data-art-file]').forEach(group => {
+          group.classList.toggle('node-active', group.getAttribute('data-art-file') === selected);
+        });
+      }
+      function select(file, persist=true) {
+        if (!files[file]) return;
+        selected = file;
+        updateDetail();
+        if (persist && window.openai?.setWidgetState) {
+          window.openai.setWidgetState({
+            modelContent:{selectedFile:file, example:'37×12 → multiply → 444'},
+            privateContent:{file}
+          }).catch(() => {});
+        }
+      }
+
+      function draw() {
+        const w = Math.floor(scene.clientWidth);
+        if (!w || w === width) return;
+        width = w;
+        svg.querySelectorAll(':scope > :not(title):not(desc)').forEach(el => el.remove());
+        scene.querySelectorAll('.scene-caption').forEach(el => el.remove());
+        const defs = add(svg,'defs',{});
+        const marker=add(defs,'marker',{
+          id:'agent-map-head',orient:'auto',markerUnits:'userSpaceOnUse',
+          refX:8,refY:5,markerWidth:10,markerHeight:10
+        });
+        add(marker,'path',{d:'M1 1 L8 5 L1 9',fill:'none',stroke:'var(--map-edge)','stroke-width':1.2});
+        const mobile = w <= 580;
+        const positions = [];
+        let h;
+        if (!mobile) {
+          const cell=(w-72)/3;
+          const centers=[36+cell/2,36+cell*1.5,36+cell*2.5];
+          const scale=Math.min(1,(cell-14)/170);
+          const top=28, bottom=290;
+          const order=[[0,top],[1,top],[2,top],[2,bottom],[1,bottom],[0,bottom]];
+          nodes.forEach((n,i)=>positions.push({x:centers[order[i][0]],y:order[i][1],scale,captionW:cell-8}));
+          const right=w-9;
+          route(`M${centers[0]+86*scale} ${top+45} H${centers[1]-82*scale}`,'发问',(centers[0]+centers[1])/2,top+33);
+          route(`M${centers[1]+88*scale} ${top+45} H${centers[2]-80*scale}`,'决策',(centers[1]+centers[2])/2,top+33);
+          route(`M${centers[2]+82*scale} ${top+45} H${right} V${bottom+45} H${centers[2]+86*scale}`,'Agent 转交',right-4,254,'end');
+          route(`M${centers[2]-88*scale} ${bottom+45} H${centers[1]+72*scale}`,'执行',(centers[2]+centers[1])/2,bottom+33);
+          route(`M${centers[1]-72*scale} ${bottom+45} H${centers[0]+88*scale}`,'回填',(centers[1]+centers[0])/2,bottom+33);
+          const returnX=centers[1]-cell/2-6;
+          route(`M${centers[0]-87*scale} ${bottom+45} H10 V248 H${returnX} V${top+45} H${centers[1]-74*scale}`,'第 2 步：带着 444 再决策',(10+returnX)/2,238);
+          h=487;
+        } else {
+          const scale=Math.min(.78,(w*.40-12)/170);
+          const left=w*.205;
+          const row=144;
+          nodes.forEach((n,i)=>positions.push({x:left,y:18+i*row,scale,captionW:w*.55-8}));
+          const labels=['发问','决策','转交','执行','回填'];
+          for(let i=0;i<5;i++) {
+            const y1=positions[i].y+104*scale;
+            const y2=positions[i+1].y-5;
+            route(`M${left} ${y1} V${y2}`,labels[i],left+17,(y1+y2)/2+5,'start');
+          }
+          h=18+row*5+111;
+          text(svg,w/2,h-2,'↻ 第 2 步：读结果 → 回答 → 结束',{
+            'text-anchor':'middle',class:'route-label'
+          });
+        }
+        nodes.forEach((node,i)=>{
+          const p=positions[i];
+          art(node,p.x,p.y,p.scale);
+          const caption=document.createElement('div');
+          caption.className='scene-caption';
+          caption.style.width=`${p.captionW}px`;
+          caption.style.left=mobile ? `${w*.43}px` : `${p.x-p.captionW/2}px`;
+          caption.style.top=mobile ? `${p.y+6}px` : `${p.y+111}px`;
+          const action=document.createElement('div');
+          action.className='action'; action.textContent=node.action;
+          const button=document.createElement('button');
+          button.type='button';button.className='btn';button.dataset.file=node.file;
+          button.setAttribute('aria-pressed',String(node.file===selected));
+          button.textContent=node.file;
+          const value=document.createElement('div');
+          value.className='value text-small';value.textContent=node.value;
+          caption.append(action,button,value);scene.appendChild(caption);
+        });
+        svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+        svg.setAttribute('height',h);
+        scene.style.height=`${h}px`;
+        updateDetail();
+      }
+      root.addEventListener('click',event=>{
+        const button=event.target.closest('button[data-file]');
+        if (button && root.contains(button)) select(button.dataset.file);
+      });
+      window.addEventListener('openai:set_globals',event=>{
+        const file=event.detail?.globals?.widgetState?.privateContent?.file;
+        if (file && files[file]) select(file,false);
+      });
+      new ResizeObserver(draw).observe(scene);
+      draw();
+    })();
+  </script>
+</div>

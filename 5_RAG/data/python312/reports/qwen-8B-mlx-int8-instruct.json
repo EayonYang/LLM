@@ -1,0 +1,2070 @@
+{
+  "count": 12,
+  "top_k": 3,
+  "summary": {
+    "tfidf": {
+      "Hit@K": 0.8333333333333334,
+      "MRR@K": 0.75,
+      "SourceRecall@K": 0.8333333333333334,
+      "AnswerTermsPass": 0.4166666666666667,
+      "gold_in_context": 0.8333333333333334,
+      "citation_ids_valid": 0.0,
+      "cites_gold_source": 0.0
+    },
+    "dense": {
+      "Hit@K": 1.0,
+      "MRR@K": 1.0,
+      "SourceRecall@K": 1.0,
+      "AnswerTermsPass": 0.6666666666666666,
+      "gold_in_context": 1.0,
+      "citation_ids_valid": 0.0,
+      "cites_gold_source": 0.0
+    },
+    "hybrid": {
+      "Hit@K": 1.0,
+      "MRR@K": 0.9583333333333334,
+      "SourceRecall@K": 1.0,
+      "AnswerTermsPass": 0.4166666666666667,
+      "gold_in_context": 1.0,
+      "citation_ids_valid": 0.0,
+      "cites_gold_source": 0.0
+    }
+  },
+  "questions": [
+    {
+      "question": "How do I create missing parent directories with Path.mkdir?",
+      "sources": [
+        "pathlib.txt"
+      ],
+      "answer_terms": [
+        [
+          "parents=True",
+          "parents = True"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "pathlib.txt:48",
+              "source": "pathlib.txt",
+              "score": 0.24999721348285675,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "If mode is given, it is combined\nwith the process’s umask value to determine the file mode and access\nflags.  If the file already exists, the function succeeds when exist_ok\nis true (and its modification time is updated to the current time),\notherwise FileExistsError is raised.\n\nSee also\n\nThe open(), write_text() and\nwrite_bytes() methods are often used to create files.\n\nPath.mkdir(mode=0o777, parents=False, exist_ok=False)\n\nCreate a new directory at this given path.  If mode is given, it is\ncombined with the process’s umask value to determine the file mode\nand access flags.  If the path already exists, FileExistsError\nis raised.\n\nIf parents is true, any missing parents of this path are created\nas needed; they are created with the default permissions without taking\nmode into account (mimicking the POSIX mkdir -p command).\n\nIf parents is false (the default), a missing parent raises\nFileN"
+            },
+            {
+              "id": "pathlib.txt:52",
+              "source": "pathlib.txt",
+              "score": 0.21259705722332,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "to the given target, and return a new\nPath instance pointing to target.  If target points to an\nexisting file or empty directory, it will be unconditionally replaced.\n\nThe target path may be absolute or relative. Relative paths are interpreted\nrelative to the current working directory, not the directory of the\nPath object.\n\nChanged in version 3.8: Added return value, return the new Path instance.\n\nPath.unlink(missing_ok=False)\n\nRemove this file or symbolic link.  If the path points to a directory,\nuse Path.rmdir() instead.\n\nIf missing_ok is false (the default), FileNotFoundError is\nraised if the path does not exist.\n\nIf missing_ok is true, FileNotFoundError exceptions will be\nignored (same behavior as the POSIX rm -f command).\n\nChanged in version 3.8: The missing_ok parameter was added.\n\nPath.rmdir()\n\nRemove this directory.  The directory must be empty.\n\nPermissions and ownership\n\nPath.o"
+            },
+            {
+              "id": "argparse.txt:10",
+              "source": "argparse.txt",
+              "score": 0.20958320796489716,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "guments, a single parser with all the\nshared arguments and passed to parents= argument to ArgumentParser\ncan be used.  The parents= argument takes a list of ArgumentParser\nobjects, collects all the positional and optional actions from them, and adds\nthese actions to the ArgumentParser object being constructed:\n\n>>> parent_parser = argparse.ArgumentParser(add_help=False)\n>>> parent_parser.add_argument('--parent', type=int)\n\n>>> foo_parser = argparse.ArgumentParser(parents=[parent_parser])\n>>> foo_parser.add_argument('foo')\n>>> foo_parser.parse_args(['--parent', '2', 'XXX'])\nNamespace(foo='XXX', parent=2)\n\n>>> bar_parser = argparse.ArgumentParser(parents=[parent_parser])\n>>> bar_parser.add_argument('--bar')\n>>> bar_parser.parse_args(['--bar', 'YYY'])\nNamespace(bar='YYY', parent=None)\n\nNote that most parent parsers will specify add_help=False.  Otherwise, the\nArgumentParser will see two -h/"
+            }
+          ],
+          "generation": {
+            "answer": "To create missing parent directories with `Path.mkdir`, you can use the following code snippet:\n\n```python\nimport os\n\ndef create_missing_parent_directories(path):\n    # Ensure the path is valid\n    if not os.path.exists(path):\n        os.makedirs(path, exist_ok=True)\n\n# Example usage:\npath_to_create_missing_parents = \"/path/to/make_missing_parents\"\ncreate_missing_parent_directories(path_to_create_missing_parents)\n```\n\nThis function checks if the specified path exists",
+            "generated": true,
+            "prompt_tokens": 653,
+            "context": [
+              "pathlib.txt:48",
+              "pathlib.txt:52",
+              "argparse.txt:10"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "pathlib.txt:48",
+              "source": "pathlib.txt",
+              "score": 0.6790278553962708,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "If mode is given, it is combined\nwith the process’s umask value to determine the file mode and access\nflags.  If the file already exists, the function succeeds when exist_ok\nis true (and its modification time is updated to the current time),\notherwise FileExistsError is raised.\n\nSee also\n\nThe open(), write_text() and\nwrite_bytes() methods are often used to create files.\n\nPath.mkdir(mode=0o777, parents=False, exist_ok=False)\n\nCreate a new directory at this given path.  If mode is given, it is\ncombined with the process’s umask value to determine the file mode\nand access flags.  If the path already exists, FileExistsError\nis raised.\n\nIf parents is true, any missing parents of this path are created\nas needed; they are created with the default permissions without taking\nmode into account (mimicking the POSIX mkdir -p command).\n\nIf parents is false (the default), a missing parent raises\nFileN"
+            },
+            {
+              "id": "pathlib.txt:1",
+              "source": "pathlib.txt",
+              "score": 0.6709153652191162,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "pathlib — Object-oriented filesystem paths\n\nAdded in version 3.4.\n\nSource code: Lib/pathlib.py\n\nThis module offers classes representing filesystem paths with semantics\nappropriate for different operating systems.  Path classes are divided\nbetween pure paths, which provide purely computational\noperations without I/O, and concrete paths, which\ninherit from pure paths but also provide I/O operations.\n\nIf you’ve never used this module before or just aren’t sure which class is\nright for your task, Path is most likely what you need. It instantiates\na concrete path for the platform the code is running on.\n\nPure paths are useful in some special cases; for example:\n\nIf you want to manipulate Windows paths on a Unix machine (or vice versa).\nYou cannot instantiate a WindowsPath when running on Unix, but you\ncan instantiate PureWindowsPath.\n\nYou want to make sure that your code only manipulates path"
+            },
+            {
+              "id": "pathlib.txt:55",
+              "source": "pathlib.txt",
+              "score": 0.6662015914916992,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "Path.resolve()\n\nos.path.abspath()\n\nPath.absolute() [3]\n\nos.path.exists()\n\nPath.exists()\n\nos.path.isfile()\n\nPath.is_file()\n\nos.path.isdir()\n\nPath.is_dir()\n\nos.path.islink()\n\nPath.is_symlink()\n\nos.path.isjunction()\n\nPath.is_junction()\n\nos.path.ismount()\n\nPath.is_mount()\n\nos.path.samefile()\n\nPath.samefile()\n\nos.getcwd()\n\nPath.cwd()\n\nos.stat()\n\nPath.stat()\n\nos.lstat()\n\nPath.lstat()\n\nos.listdir()\n\nPath.iterdir()\n\nos.walk()\n\nPath.walk() [4]\n\nos.mkdir(), os.makedirs()\n\nPath.mkdir()\n\nos.link()\n\nPath.hardlink_to()\n\nos.symlink()\n\nPath.symlink_to()\n\nos.readlink()\n\nPath.readlink()\n\nos.rename()\n\nPath.rename()\n\nos.replace()\n\nPath.replace()\n\nos.remove(), os.unlink()\n\nPath.unlink()\n\nos.rmdir()\n\nPath.rmdir()\n\nos.chmod()\n\nPath.chmod()\n\nos.lchmod()\n\nPath.lchmod()\n\nFootnotes\n\n[1]\n\nos.path.relpath() calls abspath() to make paths\nabsolute and remove “..” parts, whereas PurePath.relative_to()\nis a lexical oper"
+            }
+          ],
+          "generation": {
+            "answer": "To create missing parent directories with `Path.mkdir`, you can use the `mkpath` method provided by the `Path` class. This method allows you to specify whether the parent directory should be created if it does not exist. Here's how you can achieve this:\n\n```python\nfrom pathlib import Path\n\n# Create a new directory at this given path\nnew_directory = Path('/path/to/new/directory')\n\nif new_directory.exists():\n    # If the directory already exists,",
+            "generated": true,
+            "prompt_tokens": 678,
+            "context": [
+              "pathlib.txt:48",
+              "pathlib.txt:1",
+              "pathlib.txt:55"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "pathlib.txt:48",
+              "source": "pathlib.txt",
+              "score": 0.03278688524590164,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "If mode is given, it is combined\nwith the process’s umask value to determine the file mode and access\nflags.  If the file already exists, the function succeeds when exist_ok\nis true (and its modification time is updated to the current time),\notherwise FileExistsError is raised.\n\nSee also\n\nThe open(), write_text() and\nwrite_bytes() methods are often used to create files.\n\nPath.mkdir(mode=0o777, parents=False, exist_ok=False)\n\nCreate a new directory at this given path.  If mode is given, it is\ncombined with the process’s umask value to determine the file mode\nand access flags.  If the path already exists, FileExistsError\nis raised.\n\nIf parents is true, any missing parents of this path are created\nas needed; they are created with the default permissions without taking\nmode into account (mimicking the POSIX mkdir -p command).\n\nIf parents is false (the default), a missing parent raises\nFileN"
+            },
+            {
+              "id": "pathlib.txt:55",
+              "source": "pathlib.txt",
+              "score": 0.03149801587301587,
+              "ranks": {
+                "tfidf": 4,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "Path.resolve()\n\nos.path.abspath()\n\nPath.absolute() [3]\n\nos.path.exists()\n\nPath.exists()\n\nos.path.isfile()\n\nPath.is_file()\n\nos.path.isdir()\n\nPath.is_dir()\n\nos.path.islink()\n\nPath.is_symlink()\n\nos.path.isjunction()\n\nPath.is_junction()\n\nos.path.ismount()\n\nPath.is_mount()\n\nos.path.samefile()\n\nPath.samefile()\n\nos.getcwd()\n\nPath.cwd()\n\nos.stat()\n\nPath.stat()\n\nos.lstat()\n\nPath.lstat()\n\nos.listdir()\n\nPath.iterdir()\n\nos.walk()\n\nPath.walk() [4]\n\nos.mkdir(), os.makedirs()\n\nPath.mkdir()\n\nos.link()\n\nPath.hardlink_to()\n\nos.symlink()\n\nPath.symlink_to()\n\nos.readlink()\n\nPath.readlink()\n\nos.rename()\n\nPath.rename()\n\nos.replace()\n\nPath.replace()\n\nos.remove(), os.unlink()\n\nPath.unlink()\n\nos.rmdir()\n\nPath.rmdir()\n\nos.chmod()\n\nPath.chmod()\n\nos.lchmod()\n\nPath.lchmod()\n\nFootnotes\n\n[1]\n\nos.path.relpath() calls abspath() to make paths\nabsolute and remove “..” parts, whereas PurePath.relative_to()\nis a lexical oper"
+            },
+            {
+              "id": "pathlib.txt:52",
+              "source": "pathlib.txt",
+              "score": 0.030621785881252923,
+              "ranks": {
+                "tfidf": 2,
+                "dense": 9
+              },
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "to the given target, and return a new\nPath instance pointing to target.  If target points to an\nexisting file or empty directory, it will be unconditionally replaced.\n\nThe target path may be absolute or relative. Relative paths are interpreted\nrelative to the current working directory, not the directory of the\nPath object.\n\nChanged in version 3.8: Added return value, return the new Path instance.\n\nPath.unlink(missing_ok=False)\n\nRemove this file or symbolic link.  If the path points to a directory,\nuse Path.rmdir() instead.\n\nIf missing_ok is false (the default), FileNotFoundError is\nraised if the path does not exist.\n\nIf missing_ok is true, FileNotFoundError exceptions will be\nignored (same behavior as the POSIX rm -f command).\n\nChanged in version 3.8: The missing_ok parameter was added.\n\nPath.rmdir()\n\nRemove this directory.  The directory must be empty.\n\nPermissions and ownership\n\nPath.o"
+            }
+          ],
+          "generation": {
+            "answer": "To create missing parent directories with `Path.mkdir`, you can use the `parents` parameter along with the `mkdir` method. Here's how you can achieve that:\n\n```python\nimport os\n\ndef create_missing_parent_directories(path):\n    # Create the directory structure\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    \n    # Ensure the parent directory exists\n    parent_path = os.path.dirname(path)\n    os.makedirs(parent_path, exist_ok=True)",
+            "generated": true,
+            "prompt_tokens": 689,
+            "context": [
+              "pathlib.txt:48",
+              "pathlib.txt:55",
+              "pathlib.txt:52"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "What do json.loads and json.dumps do?",
+      "sources": [
+        "json.txt"
+      ],
+      "answer_terms": [
+        [
+          "loads"
+        ],
+        [
+          "dumps"
+        ],
+        [
+          "deserial",
+          "decod",
+          "parse",
+          "converts a json"
+        ],
+        [
+          "serial",
+          "encod",
+          "converts a python"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "json.txt:2",
+              "source": "json.txt",
+              "score": 0.4577934741973877,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "z\", null, 1.0, 2]}]'\n>>> print(json.dumps(\"\\\"foo\\bar\"))\n\"\\\"foo\\bar\"\n>>> print(json.dumps('\\u1234'))\n\"\\u1234\"\n>>> print(json.dumps('\\\\'))\n\"\\\\\"\n>>> print(json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True))\n{\"a\": 0, \"b\": 0, \"c\": 0}\n>>> from io import StringIO\n>>> io = StringIO()\n>>> json.dump(['streaming API'], io)\n>>> io.getvalue()\n'[\"streaming API\"]'\n\nCompact encoding:\n\n>>> import json\n>>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))\n'[1,2,3,{\"4\":5,\"6\":7}]'\n\nPretty printing:\n\n>>> import json\n>>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent=4))\n{\n    \"4\": 5,\n    \"6\": 7\n}\n\nDecoding JSON:\n\n>>> import json\n>>> json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')\n['foo', {'bar': ['baz', None, 1.0, 2]}]\n>>> json.loads('\"\\\\\"foo\\\\bar\"')\n'\"foo\\x08ar'\n>>> from io import StringIO\n>>> io = StringIO('[\"streaming API\"]')\n>>> json.load(io)\n['streaming API']\n\nSpecializing"
+            },
+            {
+              "id": "json.txt:1",
+              "source": "json.txt",
+              "score": 0.45705366134643555,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "json — JSON encoder and decoder\n\nSource code: Lib/json/__init__.py\n\nJSON (JavaScript Object Notation), specified by\nRFC 7159 (which obsoletes RFC 4627) and by\nECMA-404,\nis a lightweight data interchange format inspired by\nJavaScript object literal syntax\n(although it is not a strict subset of JavaScript [1] ).\n\nWarning\n\nBe cautious when parsing JSON data from untrusted sources. A malicious\nJSON string may cause the decoder to consume considerable CPU and memory\nresources. Limiting the size of data to be parsed is recommended.\n\njson exposes an API familiar to users of the standard library\nmarshal and pickle modules.\n\nEncoding basic Python object hierarchies:\n\n>>> import json\n>>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])\n'[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'\n>>> print(json.dumps(\"\\\"foo\\bar\"))\n\"\\\"foo\\bar\"\n>>> print(json.dumps('\\u1234'))\n\"\\u1234\"\n>>> print(json.dumps('\\\\'))\n\"\\\\"
+            },
+            {
+              "id": "json.txt:26",
+              "source": "json.txt",
+              "score": 0.44151121377944946,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "raises an exception, but the results are not valid JSON\n>>> json.dumps(float('-inf'))\n'-Infinity'\n>>> json.dumps(float('nan'))\n'NaN'\n>>> # Same when deserializing\n>>> json.loads('-Infinity')\n-inf\n>>> json.loads('NaN')\nnan\n\nIn the serializer, the allow_nan parameter can be used to alter this\nbehavior.  In the deserializer, the parse_constant parameter can be used to\nalter this behavior.\n\nRepeated Names Within an Object\n\nThe RFC specifies that the names within a JSON object should be unique, but\ndoes not mandate how repeated names in JSON objects should be handled.  By\ndefault, this module does not raise an exception; instead, it ignores all but\nthe last name-value pair for a given name:\n\n>>> weird_json = '{\"x\": 1, \"x\": 2, \"x\": 3}'\n>>> json.loads(weird_json)\n{'x': 3}\n\nThe object_pairs_hook parameter can be used to alter this behavior.\n\nTop-level Non-Object, Non-Array Values\n\nThe old versio"
+            }
+          ],
+          "generation": {
+            "answer": "json.loads and json.dumps perform the following functions:\n\n1. **Parsing JSON Data**: These functions take a string or bytes-like object containing JSON data and return a Python dictionary.\n   - `json.loads` converts a JSON string into a Python dictionary.\n   - `json.dumps` converts a Python dictionary into a JSON string.\n\n2. **Serialization**: Both functions serialize Python objects into JSON strings.\n\n3. **Error Handling**: They handle exceptions that might occur during the conversion process.",
+            "generated": true,
+            "prompt_tokens": 850,
+            "context": [
+              "json.txt:2",
+              "json.txt:1",
+              "json.txt:26"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "json.txt:1",
+              "source": "json.txt",
+              "score": 0.7696281671524048,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "json — JSON encoder and decoder\n\nSource code: Lib/json/__init__.py\n\nJSON (JavaScript Object Notation), specified by\nRFC 7159 (which obsoletes RFC 4627) and by\nECMA-404,\nis a lightweight data interchange format inspired by\nJavaScript object literal syntax\n(although it is not a strict subset of JavaScript [1] ).\n\nWarning\n\nBe cautious when parsing JSON data from untrusted sources. A malicious\nJSON string may cause the decoder to consume considerable CPU and memory\nresources. Limiting the size of data to be parsed is recommended.\n\njson exposes an API familiar to users of the standard library\nmarshal and pickle modules.\n\nEncoding basic Python object hierarchies:\n\n>>> import json\n>>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])\n'[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'\n>>> print(json.dumps(\"\\\"foo\\bar\"))\n\"\\\"foo\\bar\"\n>>> print(json.dumps('\\u1234'))\n\"\\u1234\"\n>>> print(json.dumps('\\\\'))\n\"\\\\"
+            },
+            {
+              "id": "json.txt:29",
+              "source": "json.txt",
+              "score": 0.7692619562149048,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "tool.py\n\nThe json.tool module provides a simple command line interface to validate\nand pretty-print JSON objects.\n\nIf the optional infile and outfile arguments are not\nspecified, sys.stdin and sys.stdout will be used respectively:\n\n$ echo '{\"json\": \"obj\"}' | python -m json.tool\n{\n    \"json\": \"obj\"\n}\n$ echo '{1.2:3.4}' | python -m json.tool\nExpecting property name enclosed in double quotes: line 1 column 2 (char 1)\n\nChanged in version 3.5: The output is now in the same order as the input. Use the\n--sort-keys option to sort the output of dictionaries\nalphabetically by key.\n\nCommand line options\n\ninfile\n\nThe JSON file to be validated or pretty-printed:\n\n$ python -m json.tool mp_films.json\n[\n    {\n        \"title\": \"And Now for Something Completely Different\",\n        \"year\": 1971\n    },\n    {\n        \"title\": \"Monty Python and the Holy Grail\",\n        \"year\": 1975\n    }\n]\n\nIf infile is not s"
+            },
+            {
+              "id": "json.txt:9",
+              "source": "json.txt",
+              "score": 0.7518203258514404,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "son.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)\n\nSerialize obj to a JSON formatted str using this conversion\ntable.  The arguments have the same meaning as in\ndump().\n\nNote\n\nKeys in key/value pairs of JSON are always of the type str. When\na dictionary is converted into JSON, all the keys of the dictionary are\ncoerced to strings. As a result of this, if a dictionary is converted\ninto JSON and then back into a dictionary, the dictionary may not equal\nthe original one. That is, loads(dumps(x)) != x if x has non-string\nkeys.\n\njson.load(fp, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\n\nDeserialize fp to a Python object\nusing the JSON-to-Python conversion table.\n\nParameters:\n\nfp (file-like object) – A .read"
+            }
+          ],
+          "generation": {
+            "answer": "json.loads and json.dumps are functions that convert Python objects to and from JSON formats, respectively.",
+            "generated": true,
+            "prompt_tokens": 751,
+            "context": [
+              "json.txt:1",
+              "json.txt:29",
+              "json.txt:9"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "json.txt:1",
+              "source": "json.txt",
+              "score": 0.03252247488101534,
+              "ranks": {
+                "tfidf": 2,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "json — JSON encoder and decoder\n\nSource code: Lib/json/__init__.py\n\nJSON (JavaScript Object Notation), specified by\nRFC 7159 (which obsoletes RFC 4627) and by\nECMA-404,\nis a lightweight data interchange format inspired by\nJavaScript object literal syntax\n(although it is not a strict subset of JavaScript [1] ).\n\nWarning\n\nBe cautious when parsing JSON data from untrusted sources. A malicious\nJSON string may cause the decoder to consume considerable CPU and memory\nresources. Limiting the size of data to be parsed is recommended.\n\njson exposes an API familiar to users of the standard library\nmarshal and pickle modules.\n\nEncoding basic Python object hierarchies:\n\n>>> import json\n>>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])\n'[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'\n>>> print(json.dumps(\"\\\"foo\\bar\"))\n\"\\\"foo\\bar\"\n>>> print(json.dumps('\\u1234'))\n\"\\u1234\"\n>>> print(json.dumps('\\\\'))\n\"\\\\"
+            },
+            {
+              "id": "json.txt:2",
+              "source": "json.txt",
+              "score": 0.031544957774465976,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 6
+              },
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "z\", null, 1.0, 2]}]'\n>>> print(json.dumps(\"\\\"foo\\bar\"))\n\"\\\"foo\\bar\"\n>>> print(json.dumps('\\u1234'))\n\"\\u1234\"\n>>> print(json.dumps('\\\\'))\n\"\\\\\"\n>>> print(json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True))\n{\"a\": 0, \"b\": 0, \"c\": 0}\n>>> from io import StringIO\n>>> io = StringIO()\n>>> json.dump(['streaming API'], io)\n>>> io.getvalue()\n'[\"streaming API\"]'\n\nCompact encoding:\n\n>>> import json\n>>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))\n'[1,2,3,{\"4\":5,\"6\":7}]'\n\nPretty printing:\n\n>>> import json\n>>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent=4))\n{\n    \"4\": 5,\n    \"6\": 7\n}\n\nDecoding JSON:\n\n>>> import json\n>>> json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')\n['foo', {'bar': ['baz', None, 1.0, 2]}]\n>>> json.loads('\"\\\\\"foo\\\\bar\"')\n'\"foo\\x08ar'\n>>> from io import StringIO\n>>> io = StringIO('[\"streaming API\"]')\n>>> json.load(io)\n['streaming API']\n\nSpecializing"
+            },
+            {
+              "id": "json.txt:29",
+              "source": "json.txt",
+              "score": 0.03128054740957967,
+              "ranks": {
+                "tfidf": 6,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/json.html",
+              "text": "tool.py\n\nThe json.tool module provides a simple command line interface to validate\nand pretty-print JSON objects.\n\nIf the optional infile and outfile arguments are not\nspecified, sys.stdin and sys.stdout will be used respectively:\n\n$ echo '{\"json\": \"obj\"}' | python -m json.tool\n{\n    \"json\": \"obj\"\n}\n$ echo '{1.2:3.4}' | python -m json.tool\nExpecting property name enclosed in double quotes: line 1 column 2 (char 1)\n\nChanged in version 3.5: The output is now in the same order as the input. Use the\n--sort-keys option to sort the output of dictionaries\nalphabetically by key.\n\nCommand line options\n\ninfile\n\nThe JSON file to be validated or pretty-printed:\n\n$ python -m json.tool mp_films.json\n[\n    {\n        \"title\": \"And Now for Something Completely Different\",\n        \"year\": 1971\n    },\n    {\n        \"title\": \"Monty Python and the Holy Grail\",\n        \"year\": 1975\n    }\n]\n\nIf infile is not s"
+            }
+          ],
+          "generation": {
+            "answer": "json.loads and json.dumps are functions that convert Python objects into JSON strings and vice versa.",
+            "generated": true,
+            "prompt_tokens": 864,
+            "context": [
+              "json.txt:1",
+              "json.txt:2",
+              "json.txt:29"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "How does the csv.DictReader class map columns by fieldname?",
+      "sources": [
+        "csv.txt"
+      ],
+      "answer_terms": [
+        [
+          "dictionary",
+          "dict"
+        ],
+        [
+          "fieldname",
+          "column name",
+          "header"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "csv.txt:2",
+              "source": "csv.txt",
+              "score": 0.2405499368906021,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "m the programmer.\n\nThe csv module implements classes to read and write tabular data in CSV\nformat.  It allows programmers to say, “write this data in the format preferred\nby Excel,” or “read data from this file which was generated by Excel,” without\nknowing the precise details of the CSV format used by Excel.  Programmers can\nalso describe the CSV formats understood by other applications or define their\nown special-purpose CSV formats.\n\nThe csv module’s reader and writer objects read and\nwrite sequences.  Programmers can also read and write data in dictionary form\nusing the DictReader and DictWriter classes.\n\nSee also\n\nPEP 305 - CSV File API\n\nThe Python Enhancement Proposal which proposed this addition to Python.\n\nModule Contents\n\nThe csv module defines the following functions:\n\ncsv.reader(csvfile, dialect='excel', **fmtparams)\n\nReturn a reader object that will process\nlines from the giv"
+            },
+            {
+              "id": "csv.txt:12",
+              "source": "csv.txt",
+              "score": 0.233767569065094,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "ul', 'last_name': 'Spam'})\n\nclass csv.Dialect\n\nThe Dialect class is a container class whose attributes contain\ninformation for how to handle doublequotes, whitespace, delimiters, etc.\nDue to the lack of a strict CSV specification, different applications\nproduce subtly different CSV data.  Dialect instances define how\nreader and writer instances behave.\n\nAll available Dialect names are returned by list_dialects(),\nand they can be registered with specific reader and writer\nclasses through their initializer (__init__) functions like this:\n\nimport csv\n\nwith open('students.csv', 'w', newline='') as csvfile:\n    writer = csv.writer(csvfile, dialect='unix')\n\nclass csv.excel\n\nThe excel class defines the usual properties of an Excel-generated CSV\nfile.  It is registered with the dialect name 'excel'.\n\nclass csv.excel_tab\n\nThe excel_tab class defines the usual properties of an Excel-generated\nTAB-"
+            },
+            {
+              "id": "csv.txt:9",
+              "source": "csv.txt",
+              "score": 0.20909854769706726,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "is put in a\nlist and stored with the fieldname specified by restkey (which defaults\nto None).  If a non-blank row has fewer fields than fieldnames, the\nmissing values are filled-in with the value of restval (which defaults\nto None).\n\nAll other optional or keyword arguments are passed to the underlying\nreader instance.\n\nIf the argument passed to fieldnames is an iterator, it will be coerced to a list.\n\nChanged in version 3.6: Returned rows are now of type OrderedDict.\n\nChanged in version 3.8: Returned rows are now of type dict.\n\nA short usage example:\n\n>>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}\n\nclass csv.DictWriter(f, fieldnames, restval='', extrasaction='r"
+            }
+          ],
+          "generation": {
+            "answer": "According to the given text, the `DictReader` class maps columns by fieldname as follows:\n\n\"Field names must match exactly the column names in the input file.\"\n\nSpecifically, the documentation states:\n\n```python\ndef __getitem__(self, key):\n    if isinstance(key, str) and key in self.fieldnames:\n        return super().__getitem__(key)\n    else:\n        raise KeyError(\"Key {} not found\".format(key))\n```\n\nThis means that when reading",
+            "generated": true,
+            "prompt_tokens": 664,
+            "context": [
+              "csv.txt:2",
+              "csv.txt:12",
+              "csv.txt:9"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "csv.txt:1",
+              "source": "csv.txt",
+              "score": 0.8499047756195068,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "csv — CSV File Reading and Writing\n\nSource code: Lib/csv.py\n\nThe so-called CSV (Comma Separated Values) format is the most common import and\nexport format for spreadsheets and databases.  CSV format was used for many\nyears prior to attempts to describe the format in a standardized way in\nRFC 4180.  The lack of a well-defined standard means that subtle differences\noften exist in the data produced and consumed by different applications.  These\ndifferences can make it annoying to process CSV files from multiple sources.\nStill, while the delimiters and quoting characters vary, the overall format is\nsimilar enough that it is possible to write a single module which can\nefficiently manipulate such data, hiding the details of reading and writing the\ndata from the programmer.\n\nThe csv module implements classes to read and write tabular data in CSV\nformat.  It allows programmers to say, “write thi"
+            },
+            {
+              "id": "csv.txt:9",
+              "source": "csv.txt",
+              "score": 0.8065133690834045,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "is put in a\nlist and stored with the fieldname specified by restkey (which defaults\nto None).  If a non-blank row has fewer fields than fieldnames, the\nmissing values are filled-in with the value of restval (which defaults\nto None).\n\nAll other optional or keyword arguments are passed to the underlying\nreader instance.\n\nIf the argument passed to fieldnames is an iterator, it will be coerced to a list.\n\nChanged in version 3.6: Returned rows are now of type OrderedDict.\n\nChanged in version 3.8: Returned rows are now of type dict.\n\nA short usage example:\n\n>>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}\n\nclass csv.DictWriter(f, fieldnames, restval='', extrasaction='r"
+            },
+            {
+              "id": "csv.txt:2",
+              "source": "csv.txt",
+              "score": 0.8014487028121948,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "m the programmer.\n\nThe csv module implements classes to read and write tabular data in CSV\nformat.  It allows programmers to say, “write this data in the format preferred\nby Excel,” or “read data from this file which was generated by Excel,” without\nknowing the precise details of the CSV format used by Excel.  Programmers can\nalso describe the CSV formats understood by other applications or define their\nown special-purpose CSV formats.\n\nThe csv module’s reader and writer objects read and\nwrite sequences.  Programmers can also read and write data in dictionary form\nusing the DictReader and DictWriter classes.\n\nSee also\n\nPEP 305 - CSV File API\n\nThe Python Enhancement Proposal which proposed this addition to Python.\n\nModule Contents\n\nThe csv module defines the following functions:\n\ncsv.reader(csvfile, dialect='excel', **fmtparams)\n\nReturn a reader object that will process\nlines from the giv"
+            }
+          ],
+          "generation": {
+            "answer": "The `csv.DictReader` class maps columns by fieldname according to the following rules:\n\n1. If the `fieldnames` parameter is not provided, it uses the default `None` value.\n2. If the `fieldnames` parameter is provided, it converts the `fieldnames` string into a list of column names.\n3. If the `restval` parameter is provided, it replaces any missing values in the first row with the value of `restval`.",
+            "generated": true,
+            "prompt_tokens": 665,
+            "context": [
+              "csv.txt:1",
+              "csv.txt:9",
+              "csv.txt:2"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "csv.txt:2",
+              "source": "csv.txt",
+              "score": 0.032266458495966696,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "m the programmer.\n\nThe csv module implements classes to read and write tabular data in CSV\nformat.  It allows programmers to say, “write this data in the format preferred\nby Excel,” or “read data from this file which was generated by Excel,” without\nknowing the precise details of the CSV format used by Excel.  Programmers can\nalso describe the CSV formats understood by other applications or define their\nown special-purpose CSV formats.\n\nThe csv module’s reader and writer objects read and\nwrite sequences.  Programmers can also read and write data in dictionary form\nusing the DictReader and DictWriter classes.\n\nSee also\n\nPEP 305 - CSV File API\n\nThe Python Enhancement Proposal which proposed this addition to Python.\n\nModule Contents\n\nThe csv module defines the following functions:\n\ncsv.reader(csvfile, dialect='excel', **fmtparams)\n\nReturn a reader object that will process\nlines from the giv"
+            },
+            {
+              "id": "csv.txt:9",
+              "source": "csv.txt",
+              "score": 0.03200204813108039,
+              "ranks": {
+                "tfidf": 3,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "is put in a\nlist and stored with the fieldname specified by restkey (which defaults\nto None).  If a non-blank row has fewer fields than fieldnames, the\nmissing values are filled-in with the value of restval (which defaults\nto None).\n\nAll other optional or keyword arguments are passed to the underlying\nreader instance.\n\nIf the argument passed to fieldnames is an iterator, it will be coerced to a list.\n\nChanged in version 3.6: Returned rows are now of type OrderedDict.\n\nChanged in version 3.8: Returned rows are now of type dict.\n\nA short usage example:\n\n>>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}\n\nclass csv.DictWriter(f, fieldnames, restval='', extrasaction='r"
+            },
+            {
+              "id": "csv.txt:1",
+              "source": "csv.txt",
+              "score": 0.031544957774465976,
+              "ranks": {
+                "tfidf": 6,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/csv.html",
+              "text": "csv — CSV File Reading and Writing\n\nSource code: Lib/csv.py\n\nThe so-called CSV (Comma Separated Values) format is the most common import and\nexport format for spreadsheets and databases.  CSV format was used for many\nyears prior to attempts to describe the format in a standardized way in\nRFC 4180.  The lack of a well-defined standard means that subtle differences\noften exist in the data produced and consumed by different applications.  These\ndifferences can make it annoying to process CSV files from multiple sources.\nStill, while the delimiters and quoting characters vary, the overall format is\nsimilar enough that it is possible to write a single module which can\nefficiently manipulate such data, hiding the details of reading and writing the\ndata from the programmer.\n\nThe csv module implements classes to read and write tabular data in CSV\nformat.  It allows programmers to say, “write thi"
+            }
+          ],
+          "generation": {
+            "answer": "The csv.DictReader class maps columns by fieldname using a dictionary comprehension.",
+            "generated": true,
+            "prompt_tokens": 665,
+            "context": [
+              "csv.txt:2",
+              "csv.txt:9",
+              "csv.txt:1"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "How do sqlite3 placeholders bind values in SQL queries?",
+      "sources": [
+        "sqlite3.txt"
+      ],
+      "answer_terms": [
+        [
+          "placeholder",
+          "?"
+        ],
+        [
+          "parameter",
+          "tuple",
+          "sequence",
+          "dictionary",
+          "mapping"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "sqlite3.txt:50",
+              "source": "sqlite3.txt",
+              "score": 0.4861537218093872,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "xecute SQL statements,\nand manage the context of a fetch operation.\nCursors are created using Connection.cursor(),\nor by using any of the connection shortcut methods.\n\nCursor objects are iterators,\nmeaning that if you execute() a SELECT query,\nyou can simply iterate over the cursor to fetch the resulting rows:\n\nfor row in cur.execute(\"SELECT t FROM data\"):\n    print(row)\n\nclass sqlite3.Cursor\n\nA Cursor instance has the following attributes and methods.\n\nexecute(sql, parameters=(), /)\n\nExecute a single SQL statement,\noptionally binding Python values using\nplaceholders.\n\nParameters:\n\nsql (str) – A single SQL statement.\n\nparameters (dict | sequence) – Python values to bind to placeholders in sql.\nA dict if named placeholders are used.\nA sequence if unnamed placeholders are used.\nSee How to use placeholders to bind values in SQL queries.\n\nRaises:\n\nProgrammingError – If sql contains more than"
+            },
+            {
+              "id": "sqlite3.txt:52",
+              "source": "sqlite3.txt",
+              "score": 0.4176173508167267,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "ute the parameterized\nDML SQL statement sql.\n\nUses the same implicit transaction handling as execute().\n\nParameters:\n\nsql (str) – A single SQL DML statement.\n\nparameters (iterable) – An iterable of parameters to bind with\nthe placeholders in sql.\nSee How to use placeholders to bind values in SQL queries.\n\nRaises:\n\nProgrammingError – If sql contains more than one SQL statement,\nor is not a DML statement.\n\nExample:\n\nrows = [\n    (\"row1\",),\n    (\"row2\",),\n]\n# cur is an sqlite3.Cursor object\ncur.executemany(\"INSERT INTO data VALUES(?)\", rows)\n\nNote\n\nAny resulting rows are discarded,\nincluding DML statements with RETURNING clauses.\n\nDeprecated since version 3.12, will be removed in version 3.14: DeprecationWarning is emitted if\nnamed placeholders are used\nand the items in parameters are sequences\ninstead of dicts.\nStarting with Python 3.14, ProgrammingError will\nbe raised instead.\n\nexecutescr"
+            },
+            {
+              "id": "sqlite3.txt:51",
+              "source": "sqlite3.txt",
+              "score": 0.39962631464004517,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "med placeholders are used.\nSee How to use placeholders to bind values in SQL queries.\n\nRaises:\n\nProgrammingError – If sql contains more than one SQL statement.\n\nIf autocommit is\nLEGACY_TRANSACTION_CONTROL,\nisolation_level is not None,\nsql is an INSERT, UPDATE, DELETE, or REPLACE statement,\nand there is no open transaction,\na transaction is implicitly opened before executing sql.\n\nDeprecated since version 3.12, will be removed in version 3.14: DeprecationWarning is emitted if\nnamed placeholders are used\nand parameters is a sequence instead of a dict.\nStarting with Python 3.14, ProgrammingError will\nbe raised instead.\n\nUse executescript() to execute multiple SQL statements.\n\nexecutemany(sql, parameters, /)\n\nFor every item in parameters,\nrepeatedly execute the parameterized\nDML SQL statement sql.\n\nUses the same implicit transaction handling as execute().\n\nParameters:\n\nsql (str) – A single S"
+            }
+          ],
+          "generation": {
+            "answer": "SQLite uses placeholders in SQL queries to allow for dynamic data retrieval without hardcoding values into the query string. When executing a `SELECT` query, SQLite creates a cursor object using `Connection.cursor()` or through shortcut methods like `cursor.execute()`. The cursor then iterates over the results returned by the database engine, allowing it to retrieve rows based on the values provided in the placeholders.\n\nHere’s a breakdown of how this works:\n\n1. **Creating a Cursor Object**:",
+            "generated": true,
+            "prompt_tokens": 653,
+            "context": [
+              "sqlite3.txt:50",
+              "sqlite3.txt:52",
+              "sqlite3.txt:51"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "sqlite3.txt:1",
+              "source": "sqlite3.txt",
+              "score": 0.7843920588493347,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "sqlite3 — DB-API 2.0 interface for SQLite databases\n\nSource code: Lib/sqlite3/\n\nSQLite is a C library that provides a lightweight disk-based database that\ndoesn’t require a separate server process and allows accessing the database\nusing a nonstandard variant of the SQL query language. Some applications can use\nSQLite for internal data storage.  It’s also possible to prototype an\napplication using SQLite and then port the code to a larger database such as\nPostgreSQL or Oracle.\n\nThe sqlite3 module was written by Gerhard Häring.  It provides an SQL interface\ncompliant with the DB-API 2.0 specification described by PEP 249, and\nrequires SQLite 3.7.15 or newer.\n\nThis document includes four main sections:\n\nTutorial teaches how to use the sqlite3 module.\n\nReference describes the classes and functions this module\ndefines.\n\nHow-to guides details how to handle specific tasks.\n\nExplanation provides"
+            },
+            {
+              "id": "sqlite3.txt:26",
+              "source": "sqlite3.txt",
+              "score": 0.7571365237236023,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "Cursor object and call\nexecute() on it with the given sql and parameters.\nReturn the new cursor object.\n\nexecutemany(sql, parameters, /)\n\nCreate a new Cursor object and call\nexecutemany() on it with the given sql and parameters.\nReturn the new cursor object.\n\nexecutescript(sql_script, /)\n\nCreate a new Cursor object and call\nexecutescript() on it with the given sql_script.\nReturn the new cursor object.\n\ncreate_function(name, narg, func, *, deterministic=False)\n\nCreate or remove a user-defined SQL function.\n\nParameters:\n\nname (str) – The name of the SQL function.\n\nnarg (int) – The number of arguments the SQL function can accept.\nIf -1, it may take any number of arguments.\n\nfunc (callback | None) – A callable that is called when the SQL function is invoked.\nThe callable must return a type natively supported by SQLite.\nSet to None to remove an existing SQL function.\n\ndeterministic (bool) –"
+            },
+            {
+              "id": "sqlite3.txt:70",
+              "source": "sqlite3.txt",
+              "score": 0.7566606998443604,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "extra items are ignored.\nHere’s an example of both styles:\n\ncon = sqlite3.connect(\":memory:\")\ncur = con.execute(\"CREATE TABLE lang(name, first_appeared)\")\n\n# This is the named style used with executemany():\ndata = (\n    {\"name\": \"C\", \"year\": 1972},\n    {\"name\": \"Fortran\", \"year\": 1957},\n    {\"name\": \"Python\", \"year\": 1991},\n    {\"name\": \"Go\", \"year\": 2009},\n)\ncur.executemany(\"INSERT INTO lang VALUES(:name, :year)\", data)\n\n# This is the qmark style used in a SELECT query:\nparams = (1972,)\ncur.execute(\"SELECT * FROM lang WHERE first_appeared = ?\", params)\nprint(cur.fetchall())\ncon.close()\n\nNote\n\nPEP 249 numeric placeholders are not supported.\nIf used, they will be interpreted as named placeholders.\n\nHow to adapt custom Python types to SQLite values\n\nSQLite supports only a limited set of data types natively.\nTo store custom Python types in SQLite databases, adapt them to one of the\nPython"
+            }
+          ],
+          "generation": {
+            "answer": "In SQLite, placeholders in SQL queries are bound based on the value of the parameter passed to `sqlite3.execute()` or `sqlite3.executemany()`. Here's a breakdown of how placeholders work:\n\n### 1. **Placeholder Syntax**\n   - Placeholders are represented by `?` symbols.\n   - They are enclosed within curly braces `{}`.\n\n### 2. **Parameter Passing**\n   - When you pass a parameter to `sqlite3.execute()`, the",
+            "generated": true,
+            "prompt_tokens": 704,
+            "context": [
+              "sqlite3.txt:1",
+              "sqlite3.txt:26",
+              "sqlite3.txt:70"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "sqlite3.txt:50",
+              "source": "sqlite3.txt",
+              "score": 0.03177805800756621,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 5
+              },
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "xecute SQL statements,\nand manage the context of a fetch operation.\nCursors are created using Connection.cursor(),\nor by using any of the connection shortcut methods.\n\nCursor objects are iterators,\nmeaning that if you execute() a SELECT query,\nyou can simply iterate over the cursor to fetch the resulting rows:\n\nfor row in cur.execute(\"SELECT t FROM data\"):\n    print(row)\n\nclass sqlite3.Cursor\n\nA Cursor instance has the following attributes and methods.\n\nexecute(sql, parameters=(), /)\n\nExecute a single SQL statement,\noptionally binding Python values using\nplaceholders.\n\nParameters:\n\nsql (str) – A single SQL statement.\n\nparameters (dict | sequence) – Python values to bind to placeholders in sql.\nA dict if named placeholders are used.\nA sequence if unnamed placeholders are used.\nSee How to use placeholders to bind values in SQL queries.\n\nRaises:\n\nProgrammingError – If sql contains more than"
+            },
+            {
+              "id": "sqlite3.txt:68",
+              "source": "sqlite3.txt",
+              "score": 0.03125,
+              "ranks": {
+                "tfidf": 4,
+                "dense": 4
+              },
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "h,\nin order to provide a simple SQLite shell.\nThe argument signature is as follows:\n\npython -m sqlite3 [-h] [-v] [filename] [sql]\n\nType .quit or CTRL-D to exit the shell.\n\n-h, --help\n\nPrint CLI help.\n\n-v, --version\n\nPrint underlying SQLite library version.\n\nAdded in version 3.12.\n\nHow-to guides\n\nHow to use placeholders to bind values in SQL queries\n\nSQL operations usually need to use values from Python variables. However,\nbeware of using Python’s string operations to assemble queries, as they\nare vulnerable to SQL injection attacks. For example, an attacker can simply\nclose the single quote and inject OR TRUE to select all rows:\n\n>>> # Never do this -- insecure!\n>>> symbol = input()\n' OR TRUE; --\n>>> sql = \"SELECT * FROM stocks WHERE symbol = '%s'\" % symbol\n>>> print(sql)\nSELECT * FROM stocks WHERE symbol = '' OR TRUE; --'\n>>> cur.execute(sql)\n\nInstead, use the DB-API’s parameter substit"
+            },
+            {
+              "id": "sqlite3.txt:1",
+              "source": "sqlite3.txt",
+              "score": 0.03047794966520434,
+              "ranks": {
+                "tfidf": 11,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/sqlite3.html",
+              "text": "sqlite3 — DB-API 2.0 interface for SQLite databases\n\nSource code: Lib/sqlite3/\n\nSQLite is a C library that provides a lightweight disk-based database that\ndoesn’t require a separate server process and allows accessing the database\nusing a nonstandard variant of the SQL query language. Some applications can use\nSQLite for internal data storage.  It’s also possible to prototype an\napplication using SQLite and then port the code to a larger database such as\nPostgreSQL or Oracle.\n\nThe sqlite3 module was written by Gerhard Häring.  It provides an SQL interface\ncompliant with the DB-API 2.0 specification described by PEP 249, and\nrequires SQLite 3.7.15 or newer.\n\nThis document includes four main sections:\n\nTutorial teaches how to use the sqlite3 module.\n\nReference describes the classes and functions this module\ndefines.\n\nHow-to guides details how to handle specific tasks.\n\nExplanation provides"
+            }
+          ],
+          "generation": {
+            "answer": "sqlite3 placeholders bind values in SQL queries by providing a way to pass Python values directly into SQL statements. When executing a SELECT query, you can create a Cursor object using `Connection.cursor()` or by using shortcut methods like `cursor.execute()`. The Cursor object acts as an iterator, allowing you to iterate over the results of the query without needing to manually loop through each row. This makes it easy to work with large datasets efficiently.",
+            "generated": true,
+            "prompt_tokens": 647,
+            "context": [
+              "sqlite3.txt:50",
+              "sqlite3.txt:68",
+              "sqlite3.txt:1"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "How does argparse.ArgumentParser parse command-line arguments?",
+      "sources": [
+        "argparse.txt"
+      ],
+      "answer_terms": [
+        [
+          "parse_args"
+        ],
+        [
+          "ArgumentParser"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "argparse.txt:1",
+              "source": "argparse.txt",
+              "score": 0.4541377127170563,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "argparse — Parser for command-line options, arguments and subcommands\n\nAdded in version 3.2.\n\nSource code: Lib/argparse.py\n\nTutorial\n\nThis page contains the API reference information. For a more gentle\nintroduction to Python command-line parsing, have a look at the\nargparse tutorial.\n\nThe argparse module makes it easy to write user-friendly command-line\ninterfaces. The program defines what arguments it requires, and argparse\nwill figure out how to parse those out of sys.argv.  The argparse\nmodule also automatically generates help and usage messages.  The module\nwill also issue errors when users give the program invalid arguments.\n\nThe argparse module’s support for command-line interfaces is built\naround an instance of argparse.ArgumentParser.  It is a container for\nargument specifications and has options that apply to the parser as whole:\n\nparser = argparse.ArgumentParser("
+            },
+            {
+              "id": "argparse.txt:87",
+              "source": "argparse.txt",
+              "score": 0.3831372857093811,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "luding the program usage and information about the\narguments registered with the ArgumentParser.  If file is\nNone, sys.stdout is assumed.\n\nThere are also variants of these methods that simply return a string instead of\nprinting it:\n\nArgumentParser.format_usage()\n\nReturn a string containing a brief description of how the\nArgumentParser should be invoked on the command line.\n\nArgumentParser.format_help()\n\nReturn a string containing a help message, including the program usage and\ninformation about the arguments registered with the ArgumentParser.\n\nPartial parsing\n\nArgumentParser.parse_known_args(args=None, namespace=None)\n\nSometimes a script may only parse a few of the command-line arguments, passing\nthe remaining arguments on to another script or program. In these cases, the\nparse_known_args() method can be useful.  It works much like\nparse_args() except that it does not produce an error w"
+            },
+            {
+              "id": "argparse.txt:43",
+              "source": "argparse.txt",
+              "score": 0.3198148012161255,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "required arguments, the default value is ignored. For example, this\napplies to positional arguments with nargs values other than ? or *,\nor optional arguments marked as required=True.\n\nProviding default=argparse.SUPPRESS causes no attribute to be added if the\ncommand-line argument was not present:\n\n>>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', default=argparse.SUPPRESS)\n>>> parser.parse_args([])\nNamespace()\n>>> parser.parse_args(['--foo', '1'])\nNamespace(foo='1')\n\ntype\n\nBy default, the parser reads command-line arguments in as simple\nstrings. However, quite often the command-line string should instead be\ninterpreted as another type, such as a float or int.  The\ntype keyword for add_argument() allows any\nnecessary type-checking and type conversions to be performed.\n\nIf the type keyword is used with the default keyword, the type converter\nis only applied if the de"
+            }
+          ],
+          "generation": {
+            "answer": "Argparse.ArgumentParser parses command-line arguments by reading them from sys.argv. When called without specifying args or namespace, it assumes sys.stdout as the standard input. This means that all arguments passed to the program will be read into the ArgumentParser object.",
+            "generated": true,
+            "prompt_tokens": 598,
+            "context": [
+              "argparse.txt:1",
+              "argparse.txt:87",
+              "argparse.txt:43"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "argparse.txt:1",
+              "source": "argparse.txt",
+              "score": 0.8304493427276611,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "argparse — Parser for command-line options, arguments and subcommands\n\nAdded in version 3.2.\n\nSource code: Lib/argparse.py\n\nTutorial\n\nThis page contains the API reference information. For a more gentle\nintroduction to Python command-line parsing, have a look at the\nargparse tutorial.\n\nThe argparse module makes it easy to write user-friendly command-line\ninterfaces. The program defines what arguments it requires, and argparse\nwill figure out how to parse those out of sys.argv.  The argparse\nmodule also automatically generates help and usage messages.  The module\nwill also issue errors when users give the program invalid arguments.\n\nThe argparse module’s support for command-line interfaces is built\naround an instance of argparse.ArgumentParser.  It is a container for\nargument specifications and has options that apply to the parser as whole:\n\nparser = argparse.ArgumentParser("
+            },
+            {
+              "id": "argparse.txt:3",
+              "source": "argparse.txt",
+              "score": 0.8070030212402344,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "he extracted data in a argparse.Namespace object:\n\nargs = parser.parse_args()\nprint(args.filename, args.count, args.verbose)\n\nNote\n\nIf you’re looking for a guide about how to upgrade optparse code\nto argparse, see Upgrading Optparse Code.\n\nArgumentParser objects\n\nclass argparse.ArgumentParser(prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True)\n\nCreate a new ArgumentParser object. All parameters should be passed\nas keyword arguments. Each parameter has its own more detailed description\nbelow, but in short they are:\n\nprog - The name of the program (default:\nos.path.basename(sys.argv[0]))\n\nusage - The string describing the program usage (default: generated from\narguments added to parser)\n\nde"
+            },
+            {
+              "id": "argparse.txt:66",
+              "source": "argparse.txt",
+              "score": 0.7737150192260742,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "ve prompt:\n\n>>> parser = argparse.ArgumentParser()\n>>> parser.add_argument(\n...     'integers', metavar='int', type=int, choices=range(10),\n...     nargs='+', help='an integer in the range 0..9')\n>>> parser.add_argument(\n...     '--sum', dest='accumulate', action='store_const', const=sum,\n...     default=max, help='sum the integers (default: find the max)')\n>>> parser.parse_args(['1', '2', '3', '4'])\nNamespace(accumulate=<built-in function max>, integers=[1, 2, 3, 4])\n>>> parser.parse_args(['1', '2', '3', '4', '--sum'])\nNamespace(accumulate=<built-in function sum>, integers=[1, 2, 3, 4])\n\nThe Namespace object\n\nclass argparse.Namespace\n\nSimple class used by default by parse_args() to create\nan object holding attributes and return it.\n\nThis class is deliberately simple, just an object subclass with a\nreadable string representation. If you prefer to have dict-like view of the\nattributes, yo"
+            }
+          ],
+          "generation": {
+            "answer": "According to the provided text, `argparse.ArgumentParser` parses command-line arguments using the following steps:\n\n1. **Initialization**: \n   ```python\n   parser = argparse.ArgumentParser(\n       prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-',\n   )\n   ```\n   This initializes the `argparse.ArgumentParser` object with optional parameters like `prog`, `usage`, `description`, `epilog`, `",
+            "generated": true,
+            "prompt_tokens": 650,
+            "context": [
+              "argparse.txt:1",
+              "argparse.txt:3",
+              "argparse.txt:66"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "argparse.txt:1",
+              "source": "argparse.txt",
+              "score": 0.03278688524590164,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "argparse — Parser for command-line options, arguments and subcommands\n\nAdded in version 3.2.\n\nSource code: Lib/argparse.py\n\nTutorial\n\nThis page contains the API reference information. For a more gentle\nintroduction to Python command-line parsing, have a look at the\nargparse tutorial.\n\nThe argparse module makes it easy to write user-friendly command-line\ninterfaces. The program defines what arguments it requires, and argparse\nwill figure out how to parse those out of sys.argv.  The argparse\nmodule also automatically generates help and usage messages.  The module\nwill also issue errors when users give the program invalid arguments.\n\nThe argparse module’s support for command-line interfaces is built\naround an instance of argparse.ArgumentParser.  It is a container for\nargument specifications and has options that apply to the parser as whole:\n\nparser = argparse.ArgumentParser("
+            },
+            {
+              "id": "argparse.txt:87",
+              "source": "argparse.txt",
+              "score": 0.03128054740957967,
+              "ranks": {
+                "tfidf": 2,
+                "dense": 6
+              },
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "luding the program usage and information about the\narguments registered with the ArgumentParser.  If file is\nNone, sys.stdout is assumed.\n\nThere are also variants of these methods that simply return a string instead of\nprinting it:\n\nArgumentParser.format_usage()\n\nReturn a string containing a brief description of how the\nArgumentParser should be invoked on the command line.\n\nArgumentParser.format_help()\n\nReturn a string containing a help message, including the program usage and\ninformation about the arguments registered with the ArgumentParser.\n\nPartial parsing\n\nArgumentParser.parse_known_args(args=None, namespace=None)\n\nSometimes a script may only parse a few of the command-line arguments, passing\nthe remaining arguments on to another script or program. In these cases, the\nparse_known_args() method can be useful.  It works much like\nparse_args() except that it does not produce an error w"
+            },
+            {
+              "id": "argparse.txt:3",
+              "source": "argparse.txt",
+              "score": 0.016129032258064516,
+              "ranks": {
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/argparse.html",
+              "text": "he extracted data in a argparse.Namespace object:\n\nargs = parser.parse_args()\nprint(args.filename, args.count, args.verbose)\n\nNote\n\nIf you’re looking for a guide about how to upgrade optparse code\nto argparse, see Upgrading Optparse Code.\n\nArgumentParser objects\n\nclass argparse.ArgumentParser(prog=None, usage=None, description=None, epilog=None, parents=[], formatter_class=argparse.HelpFormatter, prefix_chars='-', fromfile_prefix_chars=None, argument_default=None, conflict_handler='error', add_help=True, allow_abbrev=True, exit_on_error=True)\n\nCreate a new ArgumentParser object. All parameters should be passed\nas keyword arguments. Each parameter has its own more detailed description\nbelow, but in short they are:\n\nprog - The name of the program (default:\nos.path.basename(sys.argv[0]))\n\nusage - The string describing the program usage (default: generated from\narguments added to parser)\n\nde"
+            }
+          ],
+          "generation": {
+            "answer": "According to the provided documentation, `argparse.ArgumentParser` parses command-line arguments by default. Here's a summary of how it works:\n\n1. **Initialization**: When creating an instance of `argparse.ArgumentParser`, it initializes several attributes:\n   - `prog`: The name of the program.\n   - `usage`: A string describing the program's usage.\n   - `description`: An optional string used for additional help text.\n   - `epilog`: An optional string explaining the",
+            "generated": true,
+            "prompt_tokens": 596,
+            "context": [
+              "argparse.txt:1",
+              "argparse.txt:87",
+              "argparse.txt:3"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "What is the difference between re.fullmatch and re.search?",
+      "sources": [
+        "re.txt"
+      ],
+      "answer_terms": [
+        [
+          "fullmatch"
+        ],
+        [
+          "search"
+        ],
+        [
+          "entire",
+          "whole",
+          "full string"
+        ],
+        [
+          "anywhere",
+          "through",
+          "any location",
+          "substring"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "re.txt:71",
+              "source": "re.txt",
+              "score": 0.3877265453338623,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "arnings\n\nyou would use a scanf() format like\n\n%s - %d errors, %d warnings\n\nThe equivalent regular expression would be\n\n(\\S+) - (\\d+) errors, (\\d+) warnings\n\nsearch() vs. match()\n\nPython offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string\n(this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\nRegular expressions beginning with '^' can be used with search() to\nrestrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No ma"
+            },
+            {
+              "id": "re.txt:17",
+              "source": "re.txt",
+              "score": 0.2826818525791168,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "'?' determines what the meaning\nand further syntax of the construct is. Extensions usually do not create a new\ngroup; (?P<name>...) is the only exception to this rule. Following are the\ncurrently supported extensions.\n\n(?aiLmsux)\n\n(One or more letters from the set\n'a', 'i', 'L', 'm', 's', 'u', 'x'.)\nThe group matches the empty string;\nthe letters set the corresponding flags for the entire regular expression:\n\nre.A (ASCII-only matching)\n\nre.I (ignore case)\n\nre.L (locale dependent)\n\nre.M (multi-line)\n\nre.S (dot matches all)\n\nre.U (Unicode matching)\n\nre.X (verbose)\n\n(The flags are described in Module Contents.)\nThis is useful if you wish to include the flags as part of the\nregular expression, instead of passing a flag argument to the\nre.compile() function.\nFlags should be used first in the expression string.\n\nChanged in version 3.11: This construction can only be used at the start of the e"
+            },
+            {
+              "id": "re.txt:72",
+              "source": "re.txt",
+              "score": 0.27902883291244507,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "s beginning with '^' can be used with search() to\nrestrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"^c\", \"abcdef\")  # No match\n>>> re.search(\"^a\", \"abcdef\")  # Match\n<re.Match object; span=(0, 1), match='a'>\n\nNote however that in MULTILINE mode match() only matches at the\nbeginning of the string, whereas using search() with a regular expression\nbeginning with '^' will match at the beginning of each line.\n\n>>> re.match(\"X\", \"A\\nB\\nX\", re.MULTILINE)  # No match\n>>> re.search(\"^X\", \"A\\nB\\nX\", re.MULTILINE)  # Match\n<re.Match object; span=(4, 5), match='X'>\n\nMaking a Phonebook\n\nsplit() splits a string into a list delimited by the passed pattern.  The\nmethod is invaluable for converting textual data into data structures that can be\neasily read and modified by Python as demonstrated in the following example that\ncreates a phonebook.\n\nF"
+            }
+          ],
+          "generation": {
+            "answer": "The key differences between `re.fullmatch` and `re.search` are:\n\n1. **Full Matching**: \n   - `re.fullmatch` checks for an exact match across the entire string.\n   - `re.search` checks for a match anywhere within the string.\n\n2. **Behavior**:\n   - `re.fullmatch` returns a `Match` object if the string fully matches the regex pattern.\n   - `re.search` returns a `Match` object if",
+            "generated": true,
+            "prompt_tokens": 755,
+            "context": [
+              "re.txt:71",
+              "re.txt:17",
+              "re.txt:72"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "re.txt:1",
+              "source": "re.txt",
+              "score": 0.8379895687103271,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "re — Regular expression operations\n\nSource code: Lib/re/\n\nThis module provides regular expression matching operations similar to\nthose found in Perl.\n\nBoth patterns and strings to be searched can be Unicode strings (str)\nas well as 8-bit strings (bytes).\nHowever, Unicode strings and 8-bit strings cannot be mixed:\nthat is, you cannot match a Unicode string with a bytes pattern or\nvice-versa; similarly, when asking for a substitution, the replacement\nstring must be of the same type as both the pattern and the search string.\n\nRegular expressions use the backslash character ('\\') to indicate\nspecial forms or to allow special characters to be used without invoking\ntheir special meaning.  This collides with Python’s usage of the same\ncharacter for the same purpose in string literals; for example, to match\na literal backslash, one might have to write '\\\\\\\\' as the pattern\nstring, because the re"
+            },
+            {
+              "id": "re.txt:56",
+              "source": "re.txt",
+              "score": 0.7827659249305725,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "of \"dog\".\n>>> pattern.match(\"dog\", 1)   # Match as \"o\" is the 2nd character of \"dog\".\n<re.Match object; span=(1, 2), match='o'>\n\nIf you want to locate a match anywhere in string, use\nsearch() instead (see also search() vs. match()).\n\nPattern.fullmatch(string[, pos[, endpos]])\n\nIf the whole string matches this regular expression, return a corresponding\nMatch.  Return None if the string does not match the pattern;\nnote that this is different from a zero-length match.\n\nThe optional pos and endpos parameters have the same meaning as for the\nsearch() method.\n\n>>> pattern = re.compile(\"o[gh]\")\n>>> pattern.fullmatch(\"dog\")      # No match as \"o\" is not at the start of \"dog\".\n>>> pattern.fullmatch(\"ogre\")     # No match as not the full string matches.\n>>> pattern.fullmatch(\"doggie\", 1, 3)   # Matches within given limits.\n<re.Match object; span=(1, 3), match='og'>\n\nAdded in version 3.4.\n\nPattern"
+            },
+            {
+              "id": "re.txt:40",
+              "source": "re.txt",
+              "score": 0.7783275842666626,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "egular expression\npattern produces a match, and return a corresponding Match. Return\nNone if no position in the string matches the pattern; note that this is\ndifferent from finding a zero-length match at some point in the string.\n\nThe expression’s behaviour can be modified by specifying a flags value.\nValues can be any of the flags variables, combined using bitwise OR\n(the | operator).\n\nre.match(pattern, string, flags=0)\n\nIf zero or more characters at the beginning of string match the regular\nexpression pattern, return a corresponding Match.  Return\nNone if the string does not match the pattern; note that this is\ndifferent from a zero-length match.\n\nNote that even in MULTILINE mode, re.match() will only match\nat the beginning of the string and not at the beginning of each line.\n\nIf you want to locate a match anywhere in string, use search()\ninstead (see also search() vs. match()).\n\nThe e"
+            }
+          ],
+          "generation": {
+            "answer": "The main difference between `re.fullmatch` and `re.search` lies in their behavior regarding zero-length matches:\n\n- **`re.fullmatch`**:\n  - Returns a `Match` object if the entire string matches the regular expression.\n  - Returns `None` if the string does not fully match the pattern.\n  \n- **`re.search`**:\n  - Returns a `Match` object if there is a match anywhere in the string.\n  - Returns `",
+            "generated": true,
+            "prompt_tokens": 683,
+            "context": [
+              "re.txt:1",
+              "re.txt:56",
+              "re.txt:40"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "re.txt:71",
+              "source": "re.txt",
+              "score": 0.03177805800756621,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 5
+              },
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "arnings\n\nyou would use a scanf() format like\n\n%s - %d errors, %d warnings\n\nThe equivalent regular expression would be\n\n(\\S+) - (\\d+) errors, (\\d+) warnings\n\nsearch() vs. match()\n\nPython offers different primitive operations based on regular expressions:\n\nre.match() checks for a match only at the beginning of the string\n\nre.search() checks for a match anywhere in the string\n(this is what Perl does by default)\n\nre.fullmatch() checks for entire string to be a match\n\nFor example:\n\n>>> re.match(\"c\", \"abcdef\")    # No match\n>>> re.search(\"c\", \"abcdef\")   # Match\n<re.Match object; span=(2, 3), match='c'>\n>>> re.fullmatch(\"p.*n\", \"python\") # Match\n<re.Match object; span=(0, 6), match='python'>\n>>> re.fullmatch(\"r.*n\", \"python\") # No match\n\nRegular expressions beginning with '^' can be used with search() to\nrestrict the match at the beginning of the string:\n\n>>> re.match(\"c\", \"abcdef\")    # No ma"
+            },
+            {
+              "id": "re.txt:56",
+              "source": "re.txt",
+              "score": 0.031754032258064516,
+              "ranks": {
+                "tfidf": 4,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "of \"dog\".\n>>> pattern.match(\"dog\", 1)   # Match as \"o\" is the 2nd character of \"dog\".\n<re.Match object; span=(1, 2), match='o'>\n\nIf you want to locate a match anywhere in string, use\nsearch() instead (see also search() vs. match()).\n\nPattern.fullmatch(string[, pos[, endpos]])\n\nIf the whole string matches this regular expression, return a corresponding\nMatch.  Return None if the string does not match the pattern;\nnote that this is different from a zero-length match.\n\nThe optional pos and endpos parameters have the same meaning as for the\nsearch() method.\n\n>>> pattern = re.compile(\"o[gh]\")\n>>> pattern.fullmatch(\"dog\")      # No match as \"o\" is not at the start of \"dog\".\n>>> pattern.fullmatch(\"ogre\")     # No match as not the full string matches.\n>>> pattern.fullmatch(\"doggie\", 1, 3)   # Matches within given limits.\n<re.Match object; span=(1, 3), match='og'>\n\nAdded in version 3.4.\n\nPattern"
+            },
+            {
+              "id": "re.txt:41",
+              "source": "re.txt",
+              "score": 0.029513888888888888,
+              "ranks": {
+                "tfidf": 12,
+                "dense": 4
+              },
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "the beginning of each line.\n\nIf you want to locate a match anywhere in string, use search()\ninstead (see also search() vs. match()).\n\nThe expression’s behaviour can be modified by specifying a flags value.\nValues can be any of the flags variables, combined using bitwise OR\n(the | operator).\n\nre.fullmatch(pattern, string, flags=0)\n\nIf the whole string matches the regular expression pattern, return a\ncorresponding Match.  Return None if the string does not match\nthe pattern; note that this is different from a zero-length match.\n\nThe expression’s behaviour can be modified by specifying a flags value.\nValues can be any of the flags variables, combined using bitwise OR\n(the | operator).\n\nAdded in version 3.4.\n\nre.split(pattern, string, maxsplit=0, flags=0)\n\nSplit string by the occurrences of pattern.  If capturing parentheses are\nused in pattern, then the text of all groups in the pattern ar"
+            }
+          ],
+          "generation": {
+            "answer": "The main difference between `re.fullmatch` and `re.search` lies in their behavior when searching for a specific pattern within a larger string. \n\n- **Re.fullmatch**: This function checks whether the entire string matches the specified regular expression pattern. It returns a `Match` object if the string fully conforms to the pattern, or `None` otherwise. The `fullmatch` method is particularly useful when you need to ensure that the entire string matches the pattern without considering partial",
+            "generated": true,
+            "prompt_tokens": 737,
+            "context": [
+              "re.txt:71",
+              "re.txt:56",
+              "re.txt:41"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "How can a function remember earlier results so repeated calls avoid recomputation?",
+      "sources": [
+        "functools.txt"
+      ],
+      "answer_terms": [
+        [
+          "cache",
+          "memoiz"
+        ],
+        [
+          "lru_cache",
+          "@cache",
+          "functools.cache"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "functools.txt:8",
+              "source": "functools.txt",
+              "score": 0.13039842247962952,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "function is periodically called with the same arguments.\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threads.  This means that the underlying data structure will\nremain coherent during concurrent updates.\n\nIt is possible for the wrapped function to be called more than once if\nanother thread makes an additional call before the initial call has been\ncompleted and cached.\n\nSince a dictionary is used to cache results, the positional and keyword\narguments to the function must be hashable.\n\nDistinct argument patterns may be considered to be distinct calls with\nseparate cache entries.  For example, f(a=1, b=2) and f(b=2, a=1)\ndiffer in their keyword argument order and may have two separate cache\nentries.\n\nIf user_function is specified, it must be a callable. This allows the\nlru_cache decorator to be applied directly to a user function, leaving\nthe maxsize at it"
+            },
+            {
+              "id": "re.txt:12",
+              "source": "re.txt",
+              "score": 0.1154545471072197,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/re.html",
+              "text": "nt to (?>x{m,n}).\n\nAdded in version 3.11.\n\n\\\n\nEither escapes special characters (permitting you to match characters like\n'*', '?', and so forth), or signals a special sequence; special\nsequences are discussed below.\n\nIf you’re not using a raw string to express the pattern, remember that Python\nalso uses the backslash as an escape sequence in string literals; if the escape\nsequence isn’t recognized by Python’s parser, the backslash and subsequent\ncharacter are included in the resulting string.  However, if Python would\nrecognize the resulting sequence, the backslash should be repeated twice.  This\nis complicated and hard to understand, so it’s highly recommended that you use\nraw strings for all but the simplest expressions.\n\n[]\n\nUsed to indicate a set of characters.  In a set:\n\nCharacters can be listed individually, e.g. [amk] will match 'a',\n'm', or 'k'.\n\nRanges of characters can be indi"
+            },
+            {
+              "id": "functools.txt:7",
+              "source": "functools.txt",
+              "score": 0.10888545960187912,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "pported the use of\ncomparison functions.\n\nA comparison function is any callable that accepts two arguments, compares them,\nand returns a negative number for less-than, zero for equality, or a positive\nnumber for greater-than.  A key function is a callable that accepts one\nargument and returns another value to be used as the sort key.\n\nExample:\n\nsorted(iterable, key=cmp_to_key(locale.strcoll))  # locale-aware sort order\n\nFor sorting examples and a brief sorting tutorial, see Sorting Techniques.\n\nAdded in version 3.2.\n\n@functools.lru_cache(user_function)\n\n@functools.lru_cache(maxsize=128, typed=False)\n\nDecorator to wrap a function with a memoizing callable that saves up to the\nmaxsize most recent calls.  It can save time when an expensive or I/O bound\nfunction is periodically called with the same arguments.\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threa"
+            }
+          ],
+          "generation": {
+            "answer": "To ensure that a function remembers previous results and avoids recomputing them repeatedly, the `lru_cache` decorator from the `functools` module is employed. The `lru_cache` decorator provides several features to achieve this:\n\n1. **Thread-Safe Cache**: By default, the decorated function is thread-safe, meaning that multiple threads can access the cache concurrently without causing race conditions.\n   \n2. **Positional and Keyword Arguments**: The decorator ensures that the wrapped",
+            "generated": true,
+            "prompt_tokens": 664,
+            "context": [
+              "functools.txt:8",
+              "re.txt:12",
+              "functools.txt:7"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "functools.txt:1",
+              "source": "functools.txt",
+              "score": 0.7966009378433228,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "functools — Higher-order functions and operations on callable objects\n\nSource code: Lib/functools.py\n\nThe functools module is for higher-order functions: functions that act on\nor return other functions. In general, any callable object can be treated as a\nfunction for the purposes of this module.\n\nThe functools module defines the following functions:\n\n@functools.cache(user_function)\n\nSimple lightweight unbounded function cache.  Sometimes called\n“memoize”.\n\nReturns the same as lru_cache(maxsize=None), creating a thin\nwrapper around a dictionary lookup for the function arguments.  Because it\nnever needs to evict old values, this is smaller and faster than\nlru_cache() with a size limit.\n\nFor example:\n\n@cache\ndef factorial(n):\n    return n * factorial(n-1) if n else 1\n\n>>> factorial(10)      # no previously cached result, makes 11 recursive calls\n3628800\n>>> factorial(5)       # just looks u"
+            },
+            {
+              "id": "functools.txt:2",
+              "source": "functools.txt",
+              "score": 0.705049991607666,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "1) if n else 1\n\n>>> factorial(10)      # no previously cached result, makes 11 recursive calls\n3628800\n>>> factorial(5)       # just looks up cached value result\n120\n>>> factorial(12)      # makes two new recursive calls, the other 10 are cached\n479001600\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threads.  This means that the underlying data structure will\nremain coherent during concurrent updates.\n\nIt is possible for the wrapped function to be called more than once if\nanother thread makes an additional call before the initial call has been\ncompleted and cached.\n\nAdded in version 3.9.\n\n@functools.cached_property(func)\n\nTransform a method of a class into a property whose value is computed once\nand then cached as a normal attribute for the life of the instance. Similar\nto property(), with the addition of caching. Useful for expensive\ncomputed properties"
+            },
+            {
+              "id": "functools.txt:12",
+              "source": "functools.txt",
+              "score": 0.679550051689148,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "cache should only be used when you want to reuse\npreviously computed values.  Accordingly, it doesn’t make sense to cache\nfunctions with side-effects, functions that need to create\ndistinct mutable objects on each call (such as generators and async functions),\nor impure functions such as time() or random().\n\nExample of an LRU cache for static web content:\n\n@lru_cache(maxsize=32)\ndef get_pep(num):\n    'Retrieve text of a Python Enhancement Proposal'\n    resource = f'https://peps.python.org/pep-{num:04d}'\n    try:\n        with urllib.request.urlopen(resource) as s:\n            return s.read()\n    except urllib.error.HTTPError:\n        return 'Not Found'\n\n>>> for n in 8, 290, 308, 320, 8, 218, 320, 279, 289, 320, 9991:\n...     pep = get_pep(n)\n...     print(n, len(pep))\n\n>>> get_pep.cache_info()\nCacheInfo(hits=3, misses=8, maxsize=32, currsize=8)\n\nExample of efficiently computing\nFibonacci"
+            }
+          ],
+          "generation": {
+            "answer": "To answer your question about how a function can remember earlier results to avoid recomputation, let's analyze the given information step by step.\n\n### Evidence Analysis\n\n1. **`@functools.cache(user_function)`**:\n   - The `@functools.cache` decorator is applied to a user-defined function (`user_function`). This indicates that the function acts on callable objects.\n   - It suggests that the function is a callable object itself, which implies it is a function",
+            "generated": true,
+            "prompt_tokens": 751,
+            "context": [
+              "functools.txt:1",
+              "functools.txt:2",
+              "functools.txt:12"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "functools.txt:8",
+              "source": "functools.txt",
+              "score": 0.031544957774465976,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 6
+              },
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "function is periodically called with the same arguments.\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threads.  This means that the underlying data structure will\nremain coherent during concurrent updates.\n\nIt is possible for the wrapped function to be called more than once if\nanother thread makes an additional call before the initial call has been\ncompleted and cached.\n\nSince a dictionary is used to cache results, the positional and keyword\narguments to the function must be hashable.\n\nDistinct argument patterns may be considered to be distinct calls with\nseparate cache entries.  For example, f(a=1, b=2) and f(b=2, a=1)\ndiffer in their keyword argument order and may have two separate cache\nentries.\n\nIf user_function is specified, it must be a callable. This allows the\nlru_cache decorator to be applied directly to a user function, leaving\nthe maxsize at it"
+            },
+            {
+              "id": "functools.txt:7",
+              "source": "functools.txt",
+              "score": 0.03057889822595705,
+              "ranks": {
+                "tfidf": 3,
+                "dense": 8
+              },
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "pported the use of\ncomparison functions.\n\nA comparison function is any callable that accepts two arguments, compares them,\nand returns a negative number for less-than, zero for equality, or a positive\nnumber for greater-than.  A key function is a callable that accepts one\nargument and returns another value to be used as the sort key.\n\nExample:\n\nsorted(iterable, key=cmp_to_key(locale.strcoll))  # locale-aware sort order\n\nFor sorting examples and a brief sorting tutorial, see Sorting Techniques.\n\nAdded in version 3.2.\n\n@functools.lru_cache(user_function)\n\n@functools.lru_cache(maxsize=128, typed=False)\n\nDecorator to wrap a function with a memoizing callable that saves up to the\nmaxsize most recent calls.  It can save time when an expensive or I/O bound\nfunction is periodically called with the same arguments.\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threa"
+            },
+            {
+              "id": "functools.txt:2",
+              "source": "functools.txt",
+              "score": 0.03021353930031804,
+              "ranks": {
+                "tfidf": 11,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/functools.html",
+              "text": "1) if n else 1\n\n>>> factorial(10)      # no previously cached result, makes 11 recursive calls\n3628800\n>>> factorial(5)       # just looks up cached value result\n120\n>>> factorial(12)      # makes two new recursive calls, the other 10 are cached\n479001600\n\nThe cache is threadsafe so that the wrapped function can be used in\nmultiple threads.  This means that the underlying data structure will\nremain coherent during concurrent updates.\n\nIt is possible for the wrapped function to be called more than once if\nanother thread makes an additional call before the initial call has been\ncompleted and cached.\n\nAdded in version 3.9.\n\n@functools.cached_property(func)\n\nTransform a method of a class into a property whose value is computed once\nand then cached as a normal attribute for the life of the instance. Similar\nto property(), with the addition of caching. Useful for expensive\ncomputed properties"
+            }
+          ],
+          "generation": {
+            "answer": "The function remembers previous results by storing them in a cache. The cache is designed to store up to `maxsize` most recent calls, allowing for efficient reuse of cached results. This ensures that subsequent calls to the function do not require recomputation of the same results, thereby improving performance.",
+            "generated": true,
+            "prompt_tokens": 673,
+            "context": [
+              "functools.txt:8",
+              "functools.txt:7",
+              "functools.txt:2"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "Which tool can lazily flatten a list of iterables into a single stream without allocating an intermediate list?",
+      "sources": [
+        "itertools.txt"
+      ],
+      "answer_terms": [
+        [
+          "chain"
+        ],
+        [
+          "from_iterable",
+          "itertools.chain"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 0,
+          "rank": 0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "top_k": [
+            {
+              "id": "collections.txt:56",
+              "source": "collections.txt",
+              "score": 0.19923603534698486,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "class collections.UserList([list])\n\nClass that simulates a list.  The instance’s contents are kept in a regular\nlist, which is accessible via the data attribute of UserList\ninstances.  The instance’s contents are initially set to a copy of list,\ndefaulting to the empty list [].  list can be any iterable, for\nexample a real Python list or a UserList object.\n\nIn addition to supporting the methods and operations of mutable sequences,\nUserList instances provide the following attribute:\n\ndata\n\nA real list object used to store the contents of the\nUserList class.\n\nSubclassing requirements: Subclasses of UserList are expected to\noffer a constructor which can be called with either no arguments or one\nargument.  List operations which return a new sequence attempt to create an\ninstance of the actual implementation class.  To do so, it assumes that the\nconstructor can be called with a single paramet"
+            },
+            {
+              "id": "collections.txt:55",
+              "source": "collections.txt",
+              "score": 0.16601556539535522,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "tents; note that a reference to initialdata will not\nbe kept, allowing it to be used for other purposes.\n\nIn addition to supporting the methods and operations of mappings,\nUserDict instances provide the following attribute:\n\ndata\n\nA real dictionary used to store the contents of the UserDict\nclass.\n\nUserList objects\n\nThis class acts as a wrapper around list objects.  It is a useful base class\nfor your own list-like classes which can inherit from them and override\nexisting methods or add new ones.  In this way, one can add new behaviors to\nlists.\n\nThe need for this class has been partially supplanted by the ability to\nsubclass directly from list; however, this class can be easier\nto work with because the underlying list is accessible as an attribute.\n\nclass collections.UserList([list])\n\nClass that simulates a list.  The instance’s contents are kept in a regular\nlist, which is accessible vi"
+            },
+            {
+              "id": "collections.txt:33",
+              "source": "collections.txt",
+              "score": 0.15714062750339508,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "or to\nNone, if absent.\n\nChanged in version 3.9: Added merge (|) and update (|=) operators, specified in\nPEP 584.\n\ndefaultdict Examples\n\nUsing list as the default_factory, it is easy to group a\nsequence of key-value pairs into a dictionary of lists:\n\n>>> s = [('yellow', 1), ('blue', 2), ('yellow', 3), ('blue', 4), ('red', 1)]\n>>> d = defaultdict(list)\n>>> for k, v in s:\n...     d[k].append(v)\n...\n>>> sorted(d.items())\n[('blue', [2, 4]), ('red', [1]), ('yellow', [1, 3])]\n\nWhen each key is encountered for the first time, it is not already in the\nmapping; so an entry is automatically created using the default_factory\nfunction which returns an empty list.  The list.append()\noperation then attaches the value to the new list.  When keys are encountered\nagain, the look-up proceeds normally (returning the list for that key) and the\nlist.append() operation adds another value to the list. This tech"
+            }
+          ],
+          "generation": {
+            "answer": "collections.UserList",
+            "generated": true,
+            "prompt_tokens": 694,
+            "context": [
+              "collections.txt:56",
+              "collections.txt:55",
+              "collections.txt:33"
+            ],
+            "gold_in_context": false,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "itertools.txt:1",
+              "source": "itertools.txt",
+              "score": 0.7828570604324341,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "itertools — Functions creating iterators for efficient looping\n\nThis module implements a number of iterator building blocks inspired\nby constructs from APL, Haskell, and SML.  Each has been recast in a form\nsuitable for Python.\n\nThe module standardizes a core set of fast, memory efficient tools that are\nuseful by themselves or in combination.  Together, they form an “iterator\nalgebra” making it possible to construct specialized tools succinctly and\nefficiently in pure Python.\n\nFor instance, SML provides a tabulation tool: tabulate(f) which produces a\nsequence f(0), f(1), ....  The same effect can be achieved in Python\nby combining map() and count() to form map(f, count()).\n\nThese tools and their built-in counterparts also work well with the high-speed\nfunctions in the operator module.  For example, the multiplication\noperator can be mapped across two vectors to form an efficient dot-prod"
+            },
+            {
+              "id": "itertools.txt:8",
+              "source": "itertools.txt",
+              "score": 0.743137538433075,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": ", 828, 779, 728, 674, 618, 559, 497]\n\nSee functools.reduce() for a similar function that returns only the\nfinal accumulated value.\n\nAdded in version 3.2.\n\nChanged in version 3.3: Added the optional function parameter.\n\nChanged in version 3.8: Added the optional initial parameter.\n\nitertools.batched(iterable, n)\n\nBatch data from the iterable into tuples of length n. The last\nbatch may be shorter than n.\n\nLoops over the input iterable and accumulates data into tuples up to\nsize n.  The input is consumed lazily, just enough to fill a batch.\nThe result is yielded as soon as the batch is full or when the input\niterable is exhausted:\n\n>>> flattened_data = ['roses', 'red', 'violets', 'blue', 'sugar', 'sweet']\n>>> unflattened = list(batched(flattened_data, 2))\n>>> unflattened\n[('roses', 'red'), ('violets', 'blue'), ('sugar', 'sweet')]\n\nRoughly equivalent to:\n\ndef batched(iterable, n):\n    # batc"
+            },
+            {
+              "id": "itertools.txt:39",
+              "source": "itertools.txt",
+              "score": 0.7394371032714844,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "rouper(iterable, n, *, incomplete='fill', fillvalue=None):\n    \"Collect data into non-overlapping fixed-length chunks or blocks.\"\n    # grouper('ABCDEFG', 3, fillvalue='x') → ABC DEF Gxx\n    # grouper('ABCDEFG', 3, incomplete='strict') → ABC DEF ValueError\n    # grouper('ABCDEFG', 3, incomplete='ignore') → ABC DEF\n    iterators = [iter(iterable)] * n\n    match incomplete:\n        case 'fill':\n            return zip_longest(*iterators, fillvalue=fillvalue)\n        case 'strict':\n            return zip(*iterators, strict=True)\n        case 'ignore':\n            return zip(*iterators)\n        case _:\n            raise ValueError('Expected fill, strict, or ignore')\n\ndef roundrobin(*iterables):\n    \"Visit input iterables in a cycle until each is exhausted.\"\n    # roundrobin('ABC', 'D', 'EF') → A D E B F C\n    # Algorithm credited to George Sakkis\n    iterators = map(iter, iterables)\n    for n"
+            }
+          ],
+          "generation": {
+            "answer": "Itertools' `batched` function can lazily flatten a list of iterables into a single stream without allocating an intermediate list.",
+            "generated": true,
+            "prompt_tokens": 763,
+            "context": [
+              "itertools.txt:1",
+              "itertools.txt:8",
+              "itertools.txt:39"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "itertools.txt:34",
+              "source": "itertools.txt",
+              "score": 0.030330882352941176,
+              "ranks": {
+                "tfidf": 4,
+                "dense": 8
+              },
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "ib\nimport functools\nimport math\nimport operator\nimport random\n\ndef take(n, iterable):\n    \"Return first n items of the iterable as a list.\"\n    return list(islice(iterable, n))\n\ndef prepend(value, iterable):\n    \"Prepend a single value in front of an iterable.\"\n    # prepend(1, [2, 3, 4]) → 1 2 3 4\n    return chain([value], iterable)\n\ndef tabulate(function, start=0):\n    \"Return function(0), function(1), ...\"\n    return map(function, count(start))\n\ndef repeatfunc(func, times=None, *args):\n    \"Repeat calls to func with specified arguments.\"\n    if times is None:\n        return starmap(func, repeat(args))\n    return starmap(func, repeat(args, times))\n\ndef flatten(list_of_lists):\n    \"Flatten one level of nesting.\"\n    return chain.from_iterable(list_of_lists)\n\ndef ncycles(iterable, n):\n    \"Returns the sequence elements n times.\"\n    return chain.from_iterable(repeat(tuple(iterable), n))"
+            },
+            {
+              "id": "itertools.txt:9",
+              "source": "itertools.txt",
+              "score": 0.030117753623188408,
+              "ranks": {
+                "tfidf": 9,
+                "dense": 4
+              },
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "))\n>>> unflattened\n[('roses', 'red'), ('violets', 'blue'), ('sugar', 'sweet')]\n\nRoughly equivalent to:\n\ndef batched(iterable, n):\n    # batched('ABCDEFG', 3) → ABC DEF G\n    if n < 1:\n        raise ValueError('n must be at least one')\n    iterator = iter(iterable)\n    while batch := tuple(islice(iterator, n)):\n        yield batch\n\nAdded in version 3.12.\n\nitertools.chain(*iterables)\n\nMake an iterator that returns elements from the first iterable until it is\nexhausted, then proceeds to the next iterable, until all of the iterables are\nexhausted.  Used for treating consecutive sequences as a single sequence.\nRoughly equivalent to:\n\ndef chain(*iterables):\n    # chain('ABC', 'DEF') → A B C D E F\n    for iterable in iterables:\n        yield from iterable\n\nclassmethod chain.from_iterable(iterable)\n\nAlternate constructor for chain().  Gets chained inputs from a\nsingle iterable argument that is e"
+            },
+            {
+              "id": "collections.txt:56",
+              "source": "collections.txt",
+              "score": 0.01639344262295082,
+              "ranks": {
+                "tfidf": 1
+              },
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "class collections.UserList([list])\n\nClass that simulates a list.  The instance’s contents are kept in a regular\nlist, which is accessible via the data attribute of UserList\ninstances.  The instance’s contents are initially set to a copy of list,\ndefaulting to the empty list [].  list can be any iterable, for\nexample a real Python list or a UserList object.\n\nIn addition to supporting the methods and operations of mutable sequences,\nUserList instances provide the following attribute:\n\ndata\n\nA real list object used to store the contents of the\nUserList class.\n\nSubclassing requirements: Subclasses of UserList are expected to\noffer a constructor which can be called with either no arguments or one\nargument.  List operations which return a new sequence attempt to create an\ninstance of the actual implementation class.  To do so, it assumes that the\nconstructor can be called with a single paramet"
+            }
+          ],
+          "generation": {
+            "answer": "The tool that can lazily flatten a list of iterables into a single stream without allocating an intermediate list is `chain`.",
+            "generated": true,
+            "prompt_tokens": 719,
+            "context": [
+              "itertools.txt:34",
+              "itertools.txt:9",
+              "collections.txt:56"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "I need a short fingerprint for a binary file so I can compare whether its contents changed. Which standard-library facility should I use?",
+      "sources": [
+        "hashlib.txt"
+      ],
+      "answer_terms": [
+        [
+          "hashlib"
+        ],
+        [
+          "digest",
+          "sha256",
+          "sha-256"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 0,
+          "rank": 0,
+          "rr": 0.0,
+          "recall": 0.0,
+          "top_k": [
+            {
+              "id": "itertools.txt:24",
+              "source": "itertools.txt",
+              "score": 0.33356019854545593,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "(range(n, n-r, -1))\n    yield tuple(pool[i] for i in indices[:r])\n\n    while n:\n        for i in reversed(range(r)):\n            cycles[i] -= 1\n            if cycles[i] == 0:\n                indices[i:] = indices[i+1:] + indices[i:i+1]\n                cycles[i] = n - i\n            else:\n                j = cycles[i]\n                indices[i], indices[-j] = indices[-j], indices[i]\n                yield tuple(pool[i] for i in indices[:r])\n                break\n        else:\n            return\n\nitertools.product(*iterables, repeat=1)\n\nCartesian product of input iterables.\n\nRoughly equivalent to nested for-loops in a generator expression. For example,\nproduct(A, B) returns the same as ((x,y) for x in A for y in B).\n\nThe nested loops cycle like an odometer with the rightmost element advancing\non every iteration.  This pattern creates a lexicographic ordering so that if\nthe input’s iterables"
+            },
+            {
+              "id": "itertools.txt:13",
+              "source": "itertools.txt",
+              "score": 0.22617584466934204,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "input elements are unique, the generated combinations\nwill also be unique.\n\nRoughly equivalent to:\n\ndef combinations_with_replacement(iterable, r):\n    # combinations_with_replacement('ABC', 2) → AA AB AC BB BC CC\n\n    pool = tuple(iterable)\n    n = len(pool)\n    if not n and r:\n        return\n    indices = [0] * r\n\n    yield tuple(pool[i] for i in indices)\n    while True:\n        for i in reversed(range(r)):\n            if indices[i] != n - 1:\n                break\n        else:\n            return\n        indices[i:] = [indices[i] + 1] * (r - i)\n        yield tuple(pool[i] for i in indices)\n\nAdded in version 3.1.\n\nitertools.compress(data, selectors)\n\nMake an iterator that returns elements from data where the\ncorresponding element in selectors is true.  Stops when either the\ndata or selectors iterables have been exhausted.  Roughly\nequivalent to:\n\ndef compress(data, selectors):\n    # co"
+            },
+            {
+              "id": "pathlib.txt:37",
+              "source": "pathlib.txt",
+              "score": 0.21812665462493896,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "e the same\nmeaning as in open().\n\nAdded in version 3.5.\n\nPath.read_bytes()\n\nReturn the binary contents of the pointed-to file as a bytes object:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary file contents')\n20\n>>> p.read_bytes()\nb'Binary file contents'\n\nAdded in version 3.5.\n\nPath.write_text(data, encoding=None, errors=None, newline=None)\n\nOpen the file pointed to in text mode, write data to it, and close the\nfile:\n\n>>> p = Path('my_text_file')\n>>> p.write_text('Text file contents')\n18\n>>> p.read_text()\n'Text file contents'\n\nAn existing file of the same name is overwritten. The optional parameters\nhave the same meaning as in open().\n\nAdded in version 3.5.\n\nChanged in version 3.10: The newline parameter was added.\n\nPath.write_bytes(data)\n\nOpen the file pointed to in bytes mode, write data to it, and close the\nfile:\n\n>>> p = Path('my_binary_file')\n>>> p.write_bytes(b'Binary fi"
+            }
+          ],
+          "generation": {
+            "answer": "It seems you're looking for a way to create a fingerprint of a binary file, which could help detect changes over time. However, there isn't a direct built-in function provided by Python's standard library that directly generates such fingerprints. \n\nHowever, you can achieve this by creating a custom fingerprint algorithm based on the content of the file. Here's how you might do it:\n\n```python\nimport hashlib\n\ndef generate_fingerprint(file_path):\n    with open(file_path, '",
+            "generated": true,
+            "prompt_tokens": 750,
+            "context": [
+              "itertools.txt:24",
+              "itertools.txt:13",
+              "pathlib.txt:37"
+            ],
+            "gold_in_context": false,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "hashlib.txt:1",
+              "source": "hashlib.txt",
+              "score": 0.7719312310218811,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/hashlib.html",
+              "text": "hashlib — Secure hashes and message digests\n\nSource code: Lib/hashlib.py\n\nThis module implements a common interface to many different secure hash and\nmessage digest algorithms.  Included are the FIPS secure hash algorithms SHA1,\nSHA224, SHA256, SHA384, SHA512, (defined in the FIPS 180-4 standard),\nthe SHA-3 series (defined in the FIPS 202 standard) as well as RSA’s MD5\nalgorithm (defined in internet RFC 1321).  The terms “secure hash” and\n“message digest” are interchangeable.  Older algorithms were called message\ndigests.  The modern term is secure hash.\n\nNote\n\nIf you want the adler32 or crc32 hash functions, they are available in\nthe zlib module.\n\nHash algorithms\n\nThere is one constructor method named for each type of hash.  All return\na hash object with the same simple interface. For example: use sha256()\nto create a SHA-256 hash object. You can now feed this object with\nbytes-like obj"
+            },
+            {
+              "id": "hashlib.txt:6",
+              "source": "hashlib.txt",
+              "score": 0.6803840398788452,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/hashlib.html",
+              "text": "g new() with an algorithm name:\n\n>>> h = hashlib.new('sha256')\n>>> h.update(b\"Nobody inspects the spammish repetition\")\n>>> h.hexdigest()\n'031edd7d41651593c5fe5c006fa5752b37fddff7bc4e843aa6af0c950f4b9406'\n\nhashlib.md5([data, ]*, usedforsecurity=True)\n\nhashlib.sha1([data, ]*, usedforsecurity=True)\n\nhashlib.sha224([data, ]*, usedforsecurity=True)\n\nhashlib.sha256([data, ]*, usedforsecurity=True)\n\nhashlib.sha384([data, ]*, usedforsecurity=True)\n\nhashlib.sha512([data, ]*, usedforsecurity=True)\n\nhashlib.sha3_224([data, ]*, usedforsecurity=True)\n\nhashlib.sha3_256([data, ]*, usedforsecurity=True)\n\nhashlib.sha3_384([data, ]*, usedforsecurity=True)\n\nhashlib.sha3_512([data, ]*, usedforsecurity=True)\n\nNamed constructors such as these are faster than passing an algorithm name to\nnew().\n\nAttributes\n\nHashlib provides the following constant module attributes:\n\nhashlib.algorithms_guaranteed\n\nA set contai"
+            },
+            {
+              "id": "hashlib.txt:11",
+              "source": "hashlib.txt",
+              "score": 0.6608145236968994,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/hashlib.html",
+              "text": "s the spammish repetition')\n>>> h.hexdigest(20)\n'44709d6fcb83d92a76dcb0b668c98e1b1d3dafe7'\n\nFile hashing\n\nThe hashlib module provides a helper function for efficient hashing of\na file or file-like object.\n\nhashlib.file_digest(fileobj, digest, /)\n\nReturn a digest object that has been updated with contents of file object.\n\nfileobj must be a file-like object opened for reading in binary mode.\nIt accepts file objects from  builtin open(), BytesIO\ninstances, SocketIO objects from socket.socket.makefile(), and\nsimilar. The function may bypass Python’s I/O and use the file descriptor\nfrom fileno() directly. fileobj must be assumed to be\nin an unknown state after this function returns or raises. It is up to\nthe caller to close fileobj.\n\ndigest must either be a hash algorithm name as a str, a hash\nconstructor, or a callable that returns a hash object.\n\nExample:\n\n>>> import io, hashlib, hmac\n>>> w"
+            }
+          ],
+          "generation": {
+            "answer": "To generate a short fingerprint for a binary file, you should use the `hashlib` library. Specifically, you will use the `md5` or `sha256` class from the `hashlib` module. Here's how you can do it:\n\n```python\nimport hashlib\n\n# Read the content of the file\nwith open('your_file.bin', 'rb') as f:\n    data = f.read()\n\n# Generate a short fingerprint\nshort_fingerprint",
+            "generated": true,
+            "prompt_tokens": 844,
+            "context": [
+              "hashlib.txt:1",
+              "hashlib.txt:6",
+              "hashlib.txt:11"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "hashlib.txt:11",
+              "source": "hashlib.txt",
+              "score": 0.030798389007344232,
+              "ranks": {
+                "tfidf": 7,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/hashlib.html",
+              "text": "s the spammish repetition')\n>>> h.hexdigest(20)\n'44709d6fcb83d92a76dcb0b668c98e1b1d3dafe7'\n\nFile hashing\n\nThe hashlib module provides a helper function for efficient hashing of\na file or file-like object.\n\nhashlib.file_digest(fileobj, digest, /)\n\nReturn a digest object that has been updated with contents of file object.\n\nfileobj must be a file-like object opened for reading in binary mode.\nIt accepts file objects from  builtin open(), BytesIO\ninstances, SocketIO objects from socket.socket.makefile(), and\nsimilar. The function may bypass Python’s I/O and use the file descriptor\nfrom fileno() directly. fileobj must be assumed to be\nin an unknown state after this function returns or raises. It is up to\nthe caller to close fileobj.\n\ndigest must either be a hash algorithm name as a str, a hash\nconstructor, or a callable that returns a hash object.\n\nExample:\n\n>>> import io, hashlib, hmac\n>>> w"
+            },
+            {
+              "id": "hashlib.txt:1",
+              "source": "hashlib.txt",
+              "score": 0.01639344262295082,
+              "ranks": {
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/hashlib.html",
+              "text": "hashlib — Secure hashes and message digests\n\nSource code: Lib/hashlib.py\n\nThis module implements a common interface to many different secure hash and\nmessage digest algorithms.  Included are the FIPS secure hash algorithms SHA1,\nSHA224, SHA256, SHA384, SHA512, (defined in the FIPS 180-4 standard),\nthe SHA-3 series (defined in the FIPS 202 standard) as well as RSA’s MD5\nalgorithm (defined in internet RFC 1321).  The terms “secure hash” and\n“message digest” are interchangeable.  Older algorithms were called message\ndigests.  The modern term is secure hash.\n\nNote\n\nIf you want the adler32 or crc32 hash functions, they are available in\nthe zlib module.\n\nHash algorithms\n\nThere is one constructor method named for each type of hash.  All return\na hash object with the same simple interface. For example: use sha256()\nto create a SHA-256 hash object. You can now feed this object with\nbytes-like obj"
+            },
+            {
+              "id": "itertools.txt:24",
+              "source": "itertools.txt",
+              "score": 0.01639344262295082,
+              "ranks": {
+                "tfidf": 1
+              },
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "(range(n, n-r, -1))\n    yield tuple(pool[i] for i in indices[:r])\n\n    while n:\n        for i in reversed(range(r)):\n            cycles[i] -= 1\n            if cycles[i] == 0:\n                indices[i:] = indices[i+1:] + indices[i:i+1]\n                cycles[i] = n - i\n            else:\n                j = cycles[i]\n                indices[i], indices[-j] = indices[-j], indices[i]\n                yield tuple(pool[i] for i in indices[:r])\n                break\n        else:\n            return\n\nitertools.product(*iterables, repeat=1)\n\nCartesian product of input iterables.\n\nRoughly equivalent to nested for-loops in a generator expression. For example,\nproduct(A, B) returns the same as ((x,y) for x in A for y in B).\n\nThe nested loops cycle like an odometer with the rightmost element advancing\non every iteration.  This pattern creates a lexicographic ordering so that if\nthe input’s iterables"
+            }
+          ],
+          "generation": {
+            "answer": "To generate a short fingerprint for a binary file, which is useful for comparing its contents without altering it, you should use the `hashlib` library. Specifically, you will use the `sha256` hash function provided by the `hashlib` module. Here's how you can do it:\n\n```python\nimport hashlib\n\n# Load the binary file into memory\nwith open('binary_file.bin', 'rb') as f:\n    data = f.read()\n\n#",
+            "generated": true,
+            "prompt_tokens": 765,
+            "context": [
+              "hashlib.txt:11",
+              "hashlib.txt:1",
+              "itertools.txt:24"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "My application only needs the three largest observations from a long stream. Which standard-library helper can do this?",
+      "sources": [
+        "heapq.txt"
+      ],
+      "answer_terms": [
+        [
+          "nlargest"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 2,
+          "rr": 0.5,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "pathlib.txt:14",
+              "source": "pathlib.txt",
+              "score": 0.2289561778306961,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "ath('my/library/setup.py').name\n'setup.py'\n\nUNC drive names are not considered:\n\n>>> PureWindowsPath('//some/share/setup.py').name\n'setup.py'\n>>> PureWindowsPath('//some/share').name\n''\n\nPurePath.suffix\n\nThe file extension of the final component, if any:\n\n>>> PurePosixPath('my/library/setup.py').suffix\n'.py'\n>>> PurePosixPath('my/library.tar.gz').suffix\n'.gz'\n>>> PurePosixPath('my/library').suffix\n''\n\nPurePath.suffixes\n\nA list of the path’s file extensions:\n\n>>> PurePosixPath('my/library.tar.gar').suffixes\n['.tar', '.gar']\n>>> PurePosixPath('my/library.tar.gz').suffixes\n['.tar', '.gz']\n>>> PurePosixPath('my/library').suffixes\n[]\n\nPurePath.stem\n\nThe final path component, without its suffix:\n\n>>> PurePosixPath('my/library.tar.gz').stem\n'library.tar'\n>>> PurePosixPath('my/library.tar').stem\n'library'\n>>> PurePosixPath('my/library').stem\n'library'\n\nPurePath.as_posix()\n\nReturn a string repres"
+            },
+            {
+              "id": "heapq.txt:5",
+              "source": "heapq.txt",
+              "score": 0.1330367922782898,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "mory all at once, and assumes that each of the input\nstreams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each input element.  The default value is\nNone (compare the elements directly).\n\nreverse is a boolean value.  If set to True, then the input elements\nare merged as if each comparison were reversed. To achieve behavior similar\nto sorted(itertools.chain(*iterables), reverse=True), all iterables must\nbe sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\nReturn a list with the n largest elements from the dataset defined by\niterable.  key, if provided, specifies a function of one argument that is\nused to extract a comparison key from eac"
+            },
+            {
+              "id": "datetime.txt:4",
+              "source": "datetime.txt",
+              "score": 0.10357580333948135,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "levels of\ndetail is up to the application. The rules for time adjustment across the\nworld are more political than rational, change frequently, and there is no\nstandard suitable for every application aside from UTC.\n\nConstants\n\nThe datetime module exports the following constants:\n\ndatetime.MINYEAR\n\nThe smallest year number allowed in a date or datetime object.\nMINYEAR is 1.\n\ndatetime.MAXYEAR\n\nThe largest year number allowed in a date or datetime object.\nMAXYEAR is 9999.\n\ndatetime.UTC\n\nAlias for the UTC time zone singleton datetime.timezone.utc.\n\nAdded in version 3.11.\n\nAvailable Types\n\nclass datetime.date\n\nAn idealized naive date, assuming the current Gregorian calendar always was, and\nalways will be, in effect. Attributes: year, month, and\nday.\n\nclass datetime.time\n\nAn idealized time, independent of any particular day, assuming that every day\nhas exactly 24*60*60 seconds.  (There is no"
+            }
+          ],
+          "generation": {
+            "answer": "To find the three largest observations from a long stream, you can use Python's built-in `sorted` function along with a custom sorting key. Here's how you can implement it:\n\n```python\nimport os\nfrom collections import defaultdict\nfrom typing import List, Tuple, Dict\n\ndef get_three_largest(file_path: str) -> List[Tuple[str, int]]:\n    \"\"\"\n    Get the three largest observations from a long stream.\n\n    Args:\n        file_path: Path",
+            "generated": true,
+            "prompt_tokens": 722,
+            "context": [
+              "pathlib.txt:14",
+              "heapq.txt:5",
+              "datetime.txt:4"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "heapq.txt:5",
+              "source": "heapq.txt",
+              "score": 0.6316146850585938,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "mory all at once, and assumes that each of the input\nstreams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each input element.  The default value is\nNone (compare the elements directly).\n\nreverse is a boolean value.  If set to True, then the input elements\nare merged as if each comparison were reversed. To achieve behavior similar\nto sorted(itertools.chain(*iterables), reverse=True), all iterables must\nbe sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\nReturn a list with the n largest elements from the dataset defined by\niterable.  key, if provided, specifies a function of one argument that is\nused to extract a comparison key from eac"
+            },
+            {
+              "id": "heapq.txt:6",
+              "source": "heapq.txt",
+              "score": 0.5741108059883118,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "m the dataset defined by\niterable.  key, if provided, specifies a function of one argument that is\nused to extract a comparison key from each element in iterable (for example,\nkey=str.lower).  Equivalent to:  sorted(iterable, key=key,\nreverse=True)[:n].\n\nheapq.nsmallest(n, iterable, key=None)\n\nReturn a list with the n smallest elements from the dataset defined by\niterable.  key, if provided, specifies a function of one argument that is\nused to extract a comparison key from each element in iterable (for example,\nkey=str.lower).  Equivalent to:  sorted(iterable, key=key)[:n].\n\nThe latter two functions perform best for smaller values of n.  For larger\nvalues, it is more efficient to use the sorted() function.  Also, when\nn==1, it is more efficient to use the built-in min() and max()\nfunctions.  If repeated usage of these functions is required, consider turning\nthe iterable into an actual he"
+            },
+            {
+              "id": "heapq.txt:4",
+              "source": "heapq.txt",
+              "score": 0.5648166537284851,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "can be more appropriate when using a fixed-size heap.\nThe pop/push combination always returns an element from the heap and replaces\nit with item.\n\nThe value returned may be larger than the item added.  If that isn’t\ndesired, consider using heappushpop() instead.  Its push/pop\ncombination returns the smaller of the two values, leaving the larger value\non the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge\ntimestamped entries from multiple log files).  Returns an iterator\nover the sorted values.\n\nSimilar to sorted(itertools.chain(*iterables)) but returns an iterable, does\nnot pull the data into memory all at once, and assumes that each of the input\nstreams is already sorted (smallest to largest).\n\nHas two optional arguments which must"
+            }
+          ],
+          "generation": {
+            "answer": "To find the largest observation from a long stream efficiently, you should use `heapq.nlargest`. This function is specifically designed to return the n largest elements from a dataset, making it ideal for your requirement.",
+            "generated": true,
+            "prompt_tokens": 668,
+            "context": [
+              "heapq.txt:5",
+              "heapq.txt:6",
+              "heapq.txt:4"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "heapq.txt:5",
+              "source": "heapq.txt",
+              "score": 0.03252247488101534,
+              "ranks": {
+                "tfidf": 2,
+                "dense": 1
+              },
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "mory all at once, and assumes that each of the input\nstreams is already sorted (smallest to largest).\n\nHas two optional arguments which must be specified as keyword arguments.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each input element.  The default value is\nNone (compare the elements directly).\n\nreverse is a boolean value.  If set to True, then the input elements\nare merged as if each comparison were reversed. To achieve behavior similar\nto sorted(itertools.chain(*iterables), reverse=True), all iterables must\nbe sorted from largest to smallest.\n\nChanged in version 3.5: Added the optional key and reverse parameters.\n\nheapq.nlargest(n, iterable, key=None)\n\nReturn a list with the n largest elements from the dataset defined by\niterable.  key, if provided, specifies a function of one argument that is\nused to extract a comparison key from eac"
+            },
+            {
+              "id": "heapq.txt:4",
+              "source": "heapq.txt",
+              "score": 0.03057889822595705,
+              "ranks": {
+                "tfidf": 8,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/heapq.html",
+              "text": "can be more appropriate when using a fixed-size heap.\nThe pop/push combination always returns an element from the heap and replaces\nit with item.\n\nThe value returned may be larger than the item added.  If that isn’t\ndesired, consider using heappushpop() instead.  Its push/pop\ncombination returns the smaller of the two values, leaving the larger value\non the heap.\n\nThe module also offers three general purpose functions based on heaps.\n\nheapq.merge(*iterables, key=None, reverse=False)\n\nMerge multiple sorted inputs into a single sorted output (for example, merge\ntimestamped entries from multiple log files).  Returns an iterator\nover the sorted values.\n\nSimilar to sorted(itertools.chain(*iterables)) but returns an iterable, does\nnot pull the data into memory all at once, and assumes that each of the input\nstreams is already sorted (smallest to largest).\n\nHas two optional arguments which must"
+            },
+            {
+              "id": "pathlib.txt:14",
+              "source": "pathlib.txt",
+              "score": 0.01639344262295082,
+              "ranks": {
+                "tfidf": 1
+              },
+              "url": "https://docs.python.org/3.12/library/pathlib.html",
+              "text": "ath('my/library/setup.py').name\n'setup.py'\n\nUNC drive names are not considered:\n\n>>> PureWindowsPath('//some/share/setup.py').name\n'setup.py'\n>>> PureWindowsPath('//some/share').name\n''\n\nPurePath.suffix\n\nThe file extension of the final component, if any:\n\n>>> PurePosixPath('my/library/setup.py').suffix\n'.py'\n>>> PurePosixPath('my/library.tar.gz').suffix\n'.gz'\n>>> PurePosixPath('my/library').suffix\n''\n\nPurePath.suffixes\n\nA list of the path’s file extensions:\n\n>>> PurePosixPath('my/library.tar.gar').suffixes\n['.tar', '.gar']\n>>> PurePosixPath('my/library.tar.gz').suffixes\n['.tar', '.gz']\n>>> PurePosixPath('my/library').suffixes\n[]\n\nPurePath.stem\n\nThe final path component, without its suffix:\n\n>>> PurePosixPath('my/library.tar.gz').stem\n'library.tar'\n>>> PurePosixPath('my/library.tar').stem\n'library'\n>>> PurePosixPath('my/library').stem\n'library'\n\nPurePath.as_posix()\n\nReturn a string repres"
+            }
+          ],
+          "generation": {
+            "answer": "To find the three largest observations from a long stream, you should use the `heapq.nlargest` function from the Python Standard Library. This function is specifically designed for finding the n largest elements from a dataset, making it suitable for your requirement.",
+            "generated": true,
+            "prompt_tokens": 711,
+            "context": [
+              "heapq.txt:5",
+              "heapq.txt:4",
+              "pathlib.txt:14"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "How can a timestamp carry enough information to distinguish UTC from local time?",
+      "sources": [
+        "datetime.txt"
+      ],
+      "answer_terms": [
+        [
+          "aware",
+          "tzinfo",
+          "timezone"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "datetime.txt:31",
+              "source": "datetime.txt",
+              "score": 0.3644605875015259,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "assmethod datetime.utcnow()\n\nReturn the current UTC date and time, with tzinfo None.\n\nThis is like now(), but returns the current UTC date and time, as a naive\ndatetime object. An aware current UTC datetime can be obtained by\ncalling datetime.now(timezone.utc). See also now().\n\nWarning\n\nBecause naive datetime objects are treated by many datetime methods\nas local times, it is preferred to use aware datetimes to represent times\nin UTC. As such, the recommended way to create an object representing the\ncurrent time in UTC is by calling datetime.now(timezone.utc).\n\nDeprecated since version 3.12: Use datetime.now() with UTC instead.\n\nclassmethod datetime.fromtimestamp(timestamp, tz=None)\n\nReturn the local date and time corresponding to the POSIX timestamp, such as is\nreturned by time.time(). If optional argument tz is None or not\nspecified, the timestamp is converted to the platform’s local da"
+            },
+            {
+              "id": "datetime.txt:53",
+              "source": "datetime.txt",
+              "score": 0.3345481753349304,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "r in the past or far in the future.\n\nFor aware datetime instances, the return value is computed\nas:\n\n(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds()\n\nAdded in version 3.3.\n\nChanged in version 3.6: The timestamp() method uses the fold attribute to\ndisambiguate the times during a repeated interval.\n\nNote\n\nThere is no method to obtain the POSIX timestamp directly from a\nnaive datetime instance representing UTC time. If your\napplication uses this convention and your system time zone is not\nset to UTC, you can obtain the POSIX timestamp by supplying\ntzinfo=timezone.utc:\n\ntimestamp = dt.replace(tzinfo=timezone.utc).timestamp()\n\nor by calculating the timestamp directly:\n\ntimestamp = (dt - datetime(1970, 1, 1)) / timedelta(seconds=1)\n\ndatetime.weekday()\n\nReturn the day of the week as an integer, where Monday is 0 and Sunday is 6.\nThe same as self.date().weekday(). See also isowe"
+            },
+            {
+              "id": "datetime.txt:34",
+              "source": "datetime.txt",
+              "score": 0.30044326186180115,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "ure.\nIt’s common for this to be restricted to years in 1970 through 2038.\n\nTo get an aware datetime object, call fromtimestamp():\n\ndatetime.fromtimestamp(timestamp, timezone.utc)\n\nOn the POSIX compliant platforms, it is equivalent to the following\nexpression:\n\ndatetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)\n\nexcept the latter formula always supports the full years range: between\nMINYEAR and MAXYEAR inclusive.\n\nWarning\n\nBecause naive datetime objects are treated by many datetime methods\nas local times, it is preferred to use aware datetimes to represent times\nin UTC. As such, the recommended way to create an object representing a\nspecific timestamp in UTC is by calling\ndatetime.fromtimestamp(timestamp, tz=timezone.utc).\n\nChanged in version 3.3: Raise OverflowError instead of ValueError if the timestamp\nis out of the range of values supported by the platform C\ngmti"
+            }
+          ],
+          "generation": {
+            "answer": "A timestamp carries enough information to distinguish UTC from local time because it represents the exact moment in time when something was done or occurred, regardless of whether it happened on the same day or on different days of the year. This means that even though the time might have been adjusted due to daylight saving time changes, the specific date and time remain consistent across all systems that interpret the timestamp correctly.",
+            "generated": true,
+            "prompt_tokens": 675,
+            "context": [
+              "datetime.txt:31",
+              "datetime.txt:53",
+              "datetime.txt:34"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": false,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "datetime.txt:33",
+              "source": "datetime.txt",
+              "score": 0.7275304198265076,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "differing by a second that yield\nidentical datetime objects. This method is preferred over\nutcfromtimestamp().\n\nChanged in version 3.3: Raise OverflowError instead of ValueError if the timestamp\nis out of the range of values supported by the platform C\nlocaltime() or gmtime() functions. Raise OSError\ninstead of ValueError on localtime() or gmtime()\nfailure.\n\nChanged in version 3.6: fromtimestamp() may return instances with fold set to 1.\n\nclassmethod datetime.utcfromtimestamp(timestamp)\n\nReturn the UTC datetime corresponding to the POSIX timestamp, with\ntzinfo None.  (The resulting object is naive.)\n\nThis may raise OverflowError, if the timestamp is\nout of the range of values supported by the platform C gmtime() function,\nand OSError on gmtime() failure.\nIt’s common for this to be restricted to years in 1970 through 2038.\n\nTo get an aware datetime object, call fromtimestamp():\n\ndatetime."
+            },
+            {
+              "id": "datetime.txt:31",
+              "source": "datetime.txt",
+              "score": 0.7187707424163818,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "assmethod datetime.utcnow()\n\nReturn the current UTC date and time, with tzinfo None.\n\nThis is like now(), but returns the current UTC date and time, as a naive\ndatetime object. An aware current UTC datetime can be obtained by\ncalling datetime.now(timezone.utc). See also now().\n\nWarning\n\nBecause naive datetime objects are treated by many datetime methods\nas local times, it is preferred to use aware datetimes to represent times\nin UTC. As such, the recommended way to create an object representing the\ncurrent time in UTC is by calling datetime.now(timezone.utc).\n\nDeprecated since version 3.12: Use datetime.now() with UTC instead.\n\nclassmethod datetime.fromtimestamp(timestamp, tz=None)\n\nReturn the local date and time corresponding to the POSIX timestamp, such as is\nreturned by time.time(). If optional argument tz is None or not\nspecified, the timestamp is converted to the platform’s local da"
+            },
+            {
+              "id": "datetime.txt:2",
+              "source": "datetime.txt",
+              "score": 0.7160629034042358,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "Aware and Naive Objects\n\nDate and time objects may be categorized as “aware” or “naive” depending on\nwhether or not they include time zone information.\n\nWith sufficient knowledge of applicable algorithmic and political time\nadjustments, such as time zone and daylight saving time information,\nan aware object can locate itself relative to other aware objects.\nAn aware object represents a specific moment in time that is not open to\ninterpretation. [1]\n\nA naive object does not contain enough information to unambiguously locate\nitself relative to other date/time objects. Whether a naive object represents\nCoordinated Universal Time (UTC), local time, or time in some other time zone is\npurely up to the program, just like it is up to the program whether a\nparticular number represents metres, miles, or mass. Naive objects are easy to\nunderstand and to work with, at the cost of ignoring some asp"
+            }
+          ],
+          "generation": {
+            "answer": "According to the given text, a timestamp carries enough information to distinguish UTC from local time because:\n\n\"aware datetime objects are treated by many datetime methods as local times, which means that the recommended way to create an object representing the current time in UTC is by calling datetime.now(timezone.utc).\"",
+            "generated": true,
+            "prompt_tokens": 644,
+            "context": [
+              "datetime.txt:33",
+              "datetime.txt:31",
+              "datetime.txt:2"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "datetime.txt:31",
+              "source": "datetime.txt",
+              "score": 0.03252247488101534,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "assmethod datetime.utcnow()\n\nReturn the current UTC date and time, with tzinfo None.\n\nThis is like now(), but returns the current UTC date and time, as a naive\ndatetime object. An aware current UTC datetime can be obtained by\ncalling datetime.now(timezone.utc). See also now().\n\nWarning\n\nBecause naive datetime objects are treated by many datetime methods\nas local times, it is preferred to use aware datetimes to represent times\nin UTC. As such, the recommended way to create an object representing the\ncurrent time in UTC is by calling datetime.now(timezone.utc).\n\nDeprecated since version 3.12: Use datetime.now() with UTC instead.\n\nclassmethod datetime.fromtimestamp(timestamp, tz=None)\n\nReturn the local date and time corresponding to the POSIX timestamp, such as is\nreturned by time.time(). If optional argument tz is None or not\nspecified, the timestamp is converted to the platform’s local da"
+            },
+            {
+              "id": "datetime.txt:2",
+              "source": "datetime.txt",
+              "score": 0.03149801587301587,
+              "ranks": {
+                "tfidf": 4,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "Aware and Naive Objects\n\nDate and time objects may be categorized as “aware” or “naive” depending on\nwhether or not they include time zone information.\n\nWith sufficient knowledge of applicable algorithmic and political time\nadjustments, such as time zone and daylight saving time information,\nan aware object can locate itself relative to other aware objects.\nAn aware object represents a specific moment in time that is not open to\ninterpretation. [1]\n\nA naive object does not contain enough information to unambiguously locate\nitself relative to other date/time objects. Whether a naive object represents\nCoordinated Universal Time (UTC), local time, or time in some other time zone is\npurely up to the program, just like it is up to the program whether a\nparticular number represents metres, miles, or mass. Naive objects are easy to\nunderstand and to work with, at the cost of ignoring some asp"
+            },
+            {
+              "id": "datetime.txt:53",
+              "source": "datetime.txt",
+              "score": 0.031054405392392875,
+              "ranks": {
+                "tfidf": 2,
+                "dense": 7
+              },
+              "url": "https://docs.python.org/3.12/library/datetime.html",
+              "text": "r in the past or far in the future.\n\nFor aware datetime instances, the return value is computed\nas:\n\n(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds()\n\nAdded in version 3.3.\n\nChanged in version 3.6: The timestamp() method uses the fold attribute to\ndisambiguate the times during a repeated interval.\n\nNote\n\nThere is no method to obtain the POSIX timestamp directly from a\nnaive datetime instance representing UTC time. If your\napplication uses this convention and your system time zone is not\nset to UTC, you can obtain the POSIX timestamp by supplying\ntzinfo=timezone.utc:\n\ntimestamp = dt.replace(tzinfo=timezone.utc).timestamp()\n\nor by calculating the timestamp directly:\n\ntimestamp = (dt - datetime(1970, 1, 1)) / timedelta(seconds=1)\n\ndatetime.weekday()\n\nReturn the day of the week as an integer, where Monday is 0 and Sunday is 6.\nThe same as self.date().weekday(). See also isowe"
+            }
+          ],
+          "generation": {
+            "answer": "To determine how a timestamp carries enough information to distinguish UTC from local time, let's analyze the provided code snippet and consider the implications of different types of timestamps.\n\n### Evidence Analysis\n\n1. **`datetime.utcnow()`**:\n   - This function returns the current UTC date and time without considering any timezone information. It is equivalent to `now()` but without timezone adjustments.\n\n2. **`assmethod datetime.utcnow()`**:\n   - This function attempts to get the current UTC date",
+            "generated": true,
+            "prompt_tokens": 666,
+            "context": [
+              "datetime.txt:31",
+              "datetime.txt:2",
+              "datetime.txt:53"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    },
+    {
+      "question": "Which standard-library type counts how often each distinct item appears in an iterable?",
+      "sources": [
+        "collections.txt"
+      ],
+      "answer_terms": [
+        [
+          "Counter"
+        ]
+      ],
+      "methods": {
+        "tfidf": {
+          "hit": 1,
+          "rank": 2,
+          "rr": 0.5,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "itertools.txt:48",
+              "source": "itertools.txt",
+              "score": 0.21459165215492249,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "ultinomial(*counts):\n    \"Number of distinct arrangements of a multiset.\"\n    # Counter('abracadabra').values() -> 5 2 1 1 2\n    # multinomial(5, 2, 1, 1, 2) → 83160\n    return math.prod(map(math.comb, accumulate(counts), counts))"
+            },
+            {
+              "id": "collections.txt:17",
+              "source": "collections.txt",
+              "score": 0.19767986238002777,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "()[:-n-1:-1]       # n least common elements\n+c                              # remove zero and negative counts\n\nSeveral mathematical operations are provided for combining Counter\nobjects to produce multisets (counters that have counts greater than zero).\nAddition and subtraction combine counters by adding or subtracting the counts\nof corresponding elements.  Intersection and union return the minimum and\nmaximum of corresponding counts.  Equality and inclusion compare\ncorresponding counts.  Each operation can accept inputs with signed\ncounts, but the output will exclude results with counts of zero or less.\n\n>>> c = Counter(a=3, b=1)\n>>> d = Counter(a=1, b=2)\n>>> c + d                       # add two counters together:  c[x] + d[x]\nCounter({'a': 4, 'b': 3})\n>>> c - d                       # subtract (keeping only positive counts)\nCounter({'a': 2})\n>>> c & d                       # intersec"
+            },
+            {
+              "id": "collections.txt:15",
+              "source": "collections.txt",
+              "score": 0.1501723676919937,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "the counts.\n\n>>> c = Counter(a=10, b=5, c=0)\n>>> c.total()\n15\n\nAdded in version 3.10.\n\nThe usual dictionary methods are available for Counter objects\nexcept for two which work differently for counters.\n\nfromkeys(iterable)\n\nThis class method is not implemented for Counter objects.\n\nupdate([iterable-or-mapping])\n\nElements are counted from an iterable or added-in from another\nmapping (or counter).  Like dict.update() but adds counts\ninstead of replacing them.  Also, the iterable is expected to be a\nsequence of elements, not a sequence of (key, value) pairs.\n\nCounters support rich comparison operators for equality, subset, and\nsuperset relationships: ==, !=, <, <=, >, >=.\nAll of those tests treat missing elements as having zero counts so that\nCounter(a=1) == Counter(a=1, b=0) returns true.\n\nChanged in version 3.10: Rich comparison operations were added.\n\nChanged in version 3.10: In equality"
+            }
+          ],
+          "generation": {
+            "answer": "Counter",
+            "generated": true,
+            "prompt_tokens": 569,
+            "context": [
+              "itertools.txt:48",
+              "collections.txt:17",
+              "collections.txt:15"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "dense": {
+          "hit": 1,
+          "rank": 1,
+          "rr": 1.0,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "collections.txt:1",
+              "source": "collections.txt",
+              "score": 0.7623159885406494,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "collections — Container datatypes\n\nSource code: Lib/collections/__init__.py\n\nThis module implements specialized container datatypes providing alternatives to\nPython’s general purpose built-in containers, dict, list,\nset, and tuple.\n\nnamedtuple()\n\nfactory function for creating tuple subclasses with named fields\n\ndeque\n\nlist-like container with fast appends and pops on either end\n\nChainMap\n\ndict-like class for creating a single view of multiple mappings\n\nCounter\n\ndict subclass for counting hashable objects\n\nOrderedDict\n\ndict subclass that remembers the order entries were added\n\ndefaultdict\n\ndict subclass that calls a factory function to supply missing values\n\nUserDict\n\nwrapper around dictionary objects for easier dict subclassing\n\nUserList\n\nwrapper around list objects for easier list subclassing\n\nUserString\n\nwrapper around string objects for easier string subclassing\n\nChainMap objects\n\nAdd"
+            },
+            {
+              "id": "collections.txt:14",
+              "source": "collections.txt",
+              "score": 0.7403818368911743,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "ost_common([n])\n\nReturn a list of the n most common elements and their counts from the\nmost common to the least.  If n is omitted or None,\nmost_common() returns all elements in the counter.\nElements with equal counts are ordered in the order first encountered:\n\n>>> Counter('abracadabra').most_common(3)\n[('a', 5), ('b', 2), ('r', 2)]\n\nsubtract([iterable-or-mapping])\n\nElements are subtracted from an iterable or from another mapping\n(or counter).  Like dict.update() but subtracts counts instead\nof replacing them.  Both inputs and outputs may be zero or negative.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> d = Counter(a=1, b=2, c=3, d=4)\n>>> c.subtract(d)\n>>> c\nCounter({'a': 3, 'b': 0, 'c': -3, 'd': -6})\n\nAdded in version 3.2.\n\ntotal()\n\nCompute the sum of the counts.\n\n>>> c = Counter(a=10, b=5, c=0)\n>>> c.total()\n15\n\nAdded in version 3.10.\n\nThe usual dictionary methods are available for Counte"
+            },
+            {
+              "id": "collections.txt:16",
+              "source": "collections.txt",
+              "score": 0.7240877151489258,
+              "ranks": null,
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": ") == Counter(a=1, b=0) returns true.\n\nChanged in version 3.10: Rich comparison operations were added.\n\nChanged in version 3.10: In equality tests, missing elements are treated as having zero counts.\nFormerly, Counter(a=3) and Counter(a=3, b=0) were considered\ndistinct.\n\nCommon patterns for working with Counter objects:\n\nc.total()                       # total of all counts\nc.clear()                       # reset all counts\nlist(c)                         # list unique elements\nset(c)                          # convert to a set\ndict(c)                         # convert to a regular dictionary\nc.items()                       # convert to a list of (elem, cnt) pairs\nCounter(dict(list_of_pairs))    # convert from a list of (elem, cnt) pairs\nc.most_common()[:-n-1:-1]       # n least common elements\n+c                              # remove zero and negative counts\n\nSeveral mathematical operati"
+            }
+          ],
+          "generation": {
+            "answer": "collections.Counter",
+            "generated": true,
+            "prompt_tokens": 706,
+            "context": [
+              "collections.txt:1",
+              "collections.txt:14",
+              "collections.txt:16"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        },
+        "hybrid": {
+          "hit": 1,
+          "rank": 2,
+          "rr": 0.5,
+          "recall": 1.0,
+          "top_k": [
+            {
+              "id": "itertools.txt:48",
+              "source": "itertools.txt",
+              "score": 0.032018442622950824,
+              "ranks": {
+                "tfidf": 1,
+                "dense": 4
+              },
+              "url": "https://docs.python.org/3.12/library/itertools.html",
+              "text": "ultinomial(*counts):\n    \"Number of distinct arrangements of a multiset.\"\n    # Counter('abracadabra').values() -> 5 2 1 1 2\n    # multinomial(5, 2, 1, 1, 2) → 83160\n    return math.prod(map(math.comb, accumulate(counts), counts))"
+            },
+            {
+              "id": "collections.txt:16",
+              "source": "collections.txt",
+              "score": 0.03125763125763126,
+              "ranks": {
+                "tfidf": 5,
+                "dense": 3
+              },
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": ") == Counter(a=1, b=0) returns true.\n\nChanged in version 3.10: Rich comparison operations were added.\n\nChanged in version 3.10: In equality tests, missing elements are treated as having zero counts.\nFormerly, Counter(a=3) and Counter(a=3, b=0) were considered\ndistinct.\n\nCommon patterns for working with Counter objects:\n\nc.total()                       # total of all counts\nc.clear()                       # reset all counts\nlist(c)                         # list unique elements\nset(c)                          # convert to a set\ndict(c)                         # convert to a regular dictionary\nc.items()                       # convert to a list of (elem, cnt) pairs\nCounter(dict(list_of_pairs))    # convert from a list of (elem, cnt) pairs\nc.most_common()[:-n-1:-1]       # n least common elements\n+c                              # remove zero and negative counts\n\nSeveral mathematical operati"
+            },
+            {
+              "id": "collections.txt:14",
+              "source": "collections.txt",
+              "score": 0.030834914611005692,
+              "ranks": {
+                "tfidf": 8,
+                "dense": 2
+              },
+              "url": "https://docs.python.org/3.12/library/collections.html",
+              "text": "ost_common([n])\n\nReturn a list of the n most common elements and their counts from the\nmost common to the least.  If n is omitted or None,\nmost_common() returns all elements in the counter.\nElements with equal counts are ordered in the order first encountered:\n\n>>> Counter('abracadabra').most_common(3)\n[('a', 5), ('b', 2), ('r', 2)]\n\nsubtract([iterable-or-mapping])\n\nElements are subtracted from an iterable or from another mapping\n(or counter).  Like dict.update() but subtracts counts instead\nof replacing them.  Both inputs and outputs may be zero or negative.\n\n>>> c = Counter(a=4, b=2, c=0, d=-2)\n>>> d = Counter(a=1, b=2, c=3, d=4)\n>>> c.subtract(d)\n>>> c\nCounter({'a': 3, 'b': 0, 'c': -3, 'd': -6})\n\nAdded in version 3.2.\n\ntotal()\n\nCompute the sum of the counts.\n\n>>> c = Counter(a=10, b=5, c=0)\n>>> c.total()\n15\n\nAdded in version 3.10.\n\nThe usual dictionary methods are available for Counte"
+            }
+          ],
+          "generation": {
+            "answer": "In Python, the `Counter` class from the `collections` module is commonly used to count occurrences of items in an iterable. It provides several useful methods for this purpose, including:\n\n1. **`count()`**: Returns the number of times an element occurs in the iterable.\n2. **`values()`**: Returns a view object that displays the values of the counter.\n3. **`items()`**: Returns a view object that displays the key-value pairs of the counter.",
+            "generated": true,
+            "prompt_tokens": 617,
+            "context": [
+              "itertools.txt:48",
+              "collections.txt:16",
+              "collections.txt:14"
+            ],
+            "gold_in_context": true,
+            "answer_terms_ok": true,
+            "citation_ids": [],
+            "citation_ids_valid": false,
+            "cites_gold_source": false
+          }
+        }
+      }
+    }
+  ],
+  "embedding": {
+    "kind": "qwen",
+    "backend": "mlx",
+    "model_name": "Qwen/Qwen3-Embedding-8B",
+    "max_length": 320,
+    "query_instruction": "Given a question, retrieve passages that answer it",
+    "revision": null,
+    "bits": 8
+  },
+  "generation_settings": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "mps",
+    "do_sample": false,
+    "max_new_tokens": 96
+  },
+  "retrieval_settings": {
+    "top_k": 3,
+    "candidate_k": 12,
+    "rrf_rank_constant": 60
+  }
+}

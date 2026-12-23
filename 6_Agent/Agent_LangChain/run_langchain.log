@@ -1,0 +1,70 @@
+
+===== LangChain： 基础乘法 =====
+用户： 请用工具计算 37×12。
+W1129 14:10:05.571000 80203 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<04:06,  1.17it/s]
+Loading weights:  55%|█████▍    | 159/290 [00:00<00:00, 222.54it/s]
+Loading weights:  82%|████████▏ | 239/290 [00:01<00:00, 258.81it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 212.63it/s]
+[本地模型] 调用 1 ，输入消息 2 条
+[模型输入协议] react ；加入格式示例后 8 条
+[模型原文]
+Action: multiply
+Action Input: {"a":37,"b":12}
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[本地模型] 调用 2 ，输入消息 4 条
+[模型输入协议] react ；加入格式示例后 10 条
+[模型原文]
+Final Answer: 444.0
+
+[本次运行结束后的消息]
+1 human : 请用工具计算 37×12。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': 'a17adab65c674b3e9c9d412f75e8aba9', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = a17adab65c674b3e9c9d412f75e8aba9 ，status = success
+4 ai : 444.0
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+模型轮数： 2
+真实函数执行次数： 1
+最终回答： 444.0
+
+===== LangChain： 连续两次乘法 =====
+用户： 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+[本地模型] 调用 3 ，输入消息 2 条
+[模型输入协议] react ；加入格式示例后 8 条
+[模型原文]
+Action: multiply
+Action Input: {"a":37,"b":12}
+[真实工具执行] multiply 输入： {'a': 37.0, 'b': 12.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 444.0}}
+[本地模型] 调用 4 ，输入消息 4 条
+[模型输入协议] react ；加入格式示例后 10 条
+[模型原文]
+Action: multiply
+Action Input: {"a":444,"b":2}
+[真实工具执行] multiply 输入： {'a': 444.0, 'b': 2.0}
+[真实工具返回] {'ok': True, 'current_res': {'value': 888.0}}
+[本地模型] 调用 5 ，输入消息 6 条
+[模型输入协议] react ；加入格式示例后 12 条
+[模型原文]
+Final Answer: 888
+
+[本次运行结束后的消息]
+1 human : 先用工具计算 37×12，等工具返回后，再将结果乘以 2。
+2 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 37, 'b': 12}, 'id': 'ca4ba3a6a8084dfeabb8de3d6d5ffe16', 'type': 'tool_call'}]
+3 tool : {"ok": true, "current_res": {"value": 444.0}}
+   tool_call_id = ca4ba3a6a8084dfeabb8de3d6d5ffe16 ，status = success
+4 ai :
+   tool_calls = [{'name': 'multiply', 'args': {'a': 444, 'b': 2}, 'id': '48e8599ceca94bc4bc737cb998267c1b', 'type': 'tool_call'}]
+5 tool : {"ok": true, "current_res": {"value": 888.0}}
+   tool_call_id = 48e8599ceca94bc4bc737cb998267c1b ，status = success
+6 ai : 888
+[验收通过] 真实执行记录、ToolMessage 和最终回答相符。
+模型轮数： 3
+真实函数执行次数： 2
+最终回答： 888

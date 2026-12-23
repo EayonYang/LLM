@@ -1,0 +1,4 @@
+# 本机实际运行的版本，使用 Python 3.11。
+mcp==2.3.0
+torch==2.15.0
+transformers==5.23.0

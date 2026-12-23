@@ -1,0 +1,4 @@
+{"question":"示例知识库的代号是什么？","sources":["storage.md"]}
+{"question":"归一化向量点积与余弦相似度有什么关系？","sources":["retrieval.md"]}
+{"question":"分词器的输出是什么？","sources":["tokenizer.md"]}
+{"question":"证据不足时如何回答？","sources":["generation.md"]}

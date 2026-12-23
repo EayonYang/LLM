@@ -1,0 +1,3 @@
+{"instruction":"Repeat the word.","input":"King","chosen":"King","rejected":"Crown"}
+{"instruction":"Repeat the word.","input":"Queen","chosen":"Queen","rejected":"Down"}
+{"instruction":"Repeat the word.","input":"Rose","chosen":"Rose","rejected":"Queen"}
